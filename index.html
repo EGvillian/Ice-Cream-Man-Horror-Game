@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>ICE SCREAM: Horror Game</title>
+    <title>ICE SCREAM: The Neighborhood</title>
     <link href="https://fonts.googleapis.com/css2?family=Creepster&family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <style>
@@ -630,7 +630,7 @@
 <div class="modal-overlay hidden" id="clue-screen">
     <div class="panel" style="max-width: 560px;">
         <div class="horror-title" style="font-size: 2.5rem;">RESCUE NOTEBOOK</div>
-        <p class="story-text" style="margin-bottom: 10px;">Steps needed to free Charlie from Rod's Ice Cream Van:</p>
+        <p class="story-text" style="margin-bottom: 10px;">Steps needed to free Charlie from EGvillian_yt's Villain Van:</p>
         <div class="clue-list" id="clue-list"></div>
         <button class="primary-btn" id="btn-close-clues">BACK TO GAME</button>
     </div>
@@ -662,7 +662,7 @@
 <script>
 /**
  * ============================================================================
- * ICE SCREAM: THE NEIGHBORHOOD
+ * ICE SCREAM: THE NEIGHBORHOOD (vs. EGvillian_yt)
  * 3D First-Person Horror Survival Game built with Three.js & Web Audio API
  * ============================================================================
  */
@@ -687,7 +687,7 @@
             this.jingleStep = 0;
             this.heartbeatTimer = 0;
             this.stepTimer = 0;
-            // Creepy minor-key ice cream truck melody ("Pop Goes the Weasel" / "Entertainer" warped)
+            // Creepy minor-key ice cream truck melody
             this.melody = [
                 329.63, 392.00, 329.63, 261.63, 293.66, 329.63, 261.63, 0,
                 329.63, 392.00, 440.00, 392.00, 329.63, 293.66, 246.94, 0,
@@ -743,7 +743,6 @@
                 this.jingleStep++;
                 if (freq > 0) {
                     const atten = Math.pow(1 - distToRod / maxHearDist, 1.6);
-                    // Warped music-box detune for eerie ice cream truck vibe
                     const wobble = Math.sin(this.jingleStep * 0.7) * 18;
                     this.playNote(freq, tempo * 1.4, 'triangle', 0.11 * atten, wobble);
                     this.playNote(freq * 2, tempo * 0.9, 'sine', 0.04 * atten, -wobble);
@@ -840,7 +839,6 @@
                 g.fillStyle = `rgb(${v},${v + 3},${v + 8})`;
                 g.fillRect(Math.random() * 256, Math.random() * 256, 2, 2);
             }
-            // Subtle road yellow dash
             g.fillStyle = 'rgba(234, 179, 8, 0.55)';
             g.fillRect(122, 20, 12, 85);
             g.fillRect(122, 148, 12, 85);
@@ -882,7 +880,6 @@
             }
             g.fillStyle = '#dc2626';
             g.fillRect(0, 118, 256, 16);
-            // Subtle YT villain emblem stripe
             g.fillStyle = '#ef4444';
             g.fillRect(92, 44, 72, 46);
             g.fillStyle = '#ffffff';
@@ -893,10 +890,8 @@
             g.closePath();
             g.fill();
         } else if (type === 'eg_mask') {
-            // Sleek black & crimson villain mask with sinister grin
             g.fillStyle = '#0c0e14';
             g.fillRect(0, 0, 256, 256);
-            // Crimson hood trim & villain brow markings
             g.fillStyle = '#b91c1c';
             g.fillRect(0, 0, 256, 48);
             g.beginPath();
@@ -913,7 +908,6 @@
             g.lineTo(198, 90);
             g.closePath();
             g.fill();
-            // Sinister crimson-white grin across lower mask
             g.strokeStyle = '#ef4444';
             g.lineWidth = 7;
             g.beginPath();
@@ -924,13 +918,11 @@
                 g.fillRect(tx, 174, 8, 13);
             }
         } else if (type === 'eg_coat') {
-            // Dark charcoal trench-coat with crimson stripes and YouTube-style play button chest emblem
             g.fillStyle = '#11131a';
             g.fillRect(0, 0, 256, 256);
             g.fillStyle = '#991b1b';
             g.fillRect(0, 0, 24, 256);
             g.fillRect(232, 0, 24, 256);
-            // Red YouTube villain badge centered on chest front (+Z UV center)
             g.fillStyle = '#dc2626';
             g.beginPath();
             g.roundRect(88, 72, 80, 54, 12);
@@ -943,7 +935,70 @@
             g.closePath();
             g.fill();
         } else if (type === 'ice') {
-// ... existing code ... -->
+            const grad = g.createLinearGradient(0, 0, 256, 256);
+            grad.addColorStop(0, '#bae6fd');
+            grad.addColorStop(0.5, '#7dd3fc');
+            grad.addColorStop(1, '#e0f2fe');
+            g.fillStyle = grad;
+            g.fillRect(0, 0, 256, 256);
+            g.strokeStyle = 'rgba(255,255,255,0.65)';
+            g.lineWidth = 3;
+            for (let i = 0; i < 18; i++) {
+                g.beginPath();
+                g.moveTo(Math.random() * 256, Math.random() * 256);
+                g.lineTo(Math.random() * 256, Math.random() * 256);
+                g.stroke();
+            }
+        }
+
+        const tex = new THREE.CanvasTexture(c);
+        tex.wrapS = THREE.RepeatWrapping;
+        tex.wrapT = THREE.RepeatWrapping;
+        return tex;
+    }
+
+    // --- THREE.JS SCENE, CAMERA & LIGHTING ---
+    const canvas = document.getElementById('gameCanvas');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x0c1322);
+    scene.fog = new THREE.FogExp2(0x0c1322, 0.022);
+
+    const camera = new THREE.PerspectiveCamera(72, window.innerWidth / window.innerHeight, 0.1, 140);
+    scene.add(camera);
+
+    // Dusk Atmospheric Lights
+    const hemiLight = new THREE.HemisphereLight(0x8ab4f8, 0x1e293b, 0.65);
+    scene.add(hemiLight);
+
+    const moonLight = new THREE.DirectionalLight(0xa5b4fc, 0.75);
+    moonLight.position.set(28, 45, 22);
+    moonLight.castShadow = true;
+    moonLight.shadow.mapSize.width = 1024;
+    moonLight.shadow.mapSize.height = 1024;
+    scene.add(moonLight);
+
+    // Player Flashlight (attached to camera)
+    const flashlight = new THREE.SpotLight(0xfffbeb, 2.1, 34, Math.PI / 5.5, 0.45, 1.1);
+    flashlight.position.set(0.2, -0.1, 0);
+    flashlight.target.position.set(0, -0.1, -10);
+    camera.add(flashlight);
+    camera.add(flashlight.target);
+
+    // Textures
+    const texAsphalt = createProceduralTexture('asphalt');
+    texAsphalt.repeat.set(8, 22);
+    const texGrass = createProceduralTexture('grass');
+    texGrass.repeat.set(24, 24);
+    const texBrick = createProceduralTexture('brick');
+    texBrick.repeat.set(3, 2);
+    const texWood = createProceduralTexture('wood');
+    texWood.repeat.set(2, 2);
     const texVan = createProceduralTexture('van_stripes');
     const texEgMask = createProceduralTexture('eg_mask');
     const texEgCoat = createProceduralTexture('eg_coat');
@@ -988,58 +1043,82 @@
         const mat = new THREE.SpriteMaterial({ map: tex, transparent: true });
         return new THREE.Sprite(mat);
     }
-// ... existing code ... -->
-    function buildIceCreamVan(vx, vz) {
-        const vanBodyMat = new THREE.MeshStandardMaterial({ map: texVan, roughness: 0.42 });
-        const roofMat = new THREE.MeshStandardMaterial({ color: 0x181b24, roughness: 0.5 });
-        const crimsonTrimMat = new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.35 });
-        const glassMat = new THREE.MeshStandardMaterial({ color: 0x090d16, roughness: 0.15, metalness: 0.85 });
 
-        // Van Chassis / Floor
-        createBox(3.6, 0.35, 7.6, vx, 0.65, vz, roofMat);
-        // Van Roof
-        createBox(3.7, 0.3, 7.7, vx, 3.15, vz, roofMat);
-        // Side Walls
-        createBox(0.22, 2.4, 7.6, vx - 1.75, 1.85, vz, vanBodyMat);
-        createBox(0.22, 2.4, 7.6, vx + 1.75, 1.85, vz, vanBodyMat);
-        // Front Cab Nose & Windshield (facing North -Z)
-        createBox(3.6, 1.4, 1.4, vx, 1.2, vz - 3.3, crimsonTrimMat);
-        createBox(3.2, 1.1, 0.2, vx, 2.3, vz - 3.6, glassMat);
+    // --- WORLD COLLIDERS, INTERACTABLES & PUZZLE STATE ---
+    const colliders = []; // { minX, maxX, minY, maxY, minZ, maxZ, mesh, tag }
+    const interactables = []; // { mesh, type, label, data }
+    const pickupItems = []; // { id, name, icon, mesh, pos, isHeld }
+    const hidingSpots = []; // { id, name, insidePos, exitPos, mesh }
 
-        // Giant Villain Ice Cream Cone & EGVILLIAN_YT Roof Sign
-        const cone = new THREE.Mesh(
-            new THREE.ConeGeometry(0.55, 1.4, 12),
-            new THREE.MeshStandardMaterial({ color: 0x1e293b })
-        );
-        cone.rotation.x = Math.PI;
-        cone.position.set(vx, 4.0, vz - 0.8);
-        scene.add(cone);
+    const puzzleState = {
+        vanKeyFound: false,
+        vanDoorsUnlocked: false,
+        blowtorchFound: false,
+        iceMelted: false,
+        padlockKeyFound: false,
+        shedUnlocked: false,
+        boltCuttersFound: false,
+        slingshotFound: false,
+        charlieRescued: false
+    };
 
-        const scoop = new THREE.Mesh(
-            new THREE.SphereGeometry(0.65, 14, 14),
-            new THREE.MeshStandardMaterial({ color: 0xdc2626, emissive: 0x991b1b, emissiveIntensity: 0.5 })
-        );
-        scoop.position.set(vx, 4.75, vz - 0.8);
-        scene.add(scoop);
+    function addCollider(minX, maxX, minY, maxY, minZ, maxZ, mesh = null, tag = '') {
+        const col = { minX, maxX, minY, maxY, minZ, maxZ, mesh, tag };
+        colliders.push(col);
+        return col;
+    }
 
-        const vanRoofSign = createTextSprite(
-            'EGVILLIAN_YT',
-            'rgba(10, 12, 18, 0.94)',
-            '#ef4444',
-            '#ffffff',
-            560,
-            120
-        );
-        vanRoofSign.position.set(vx, 5.75, vz - 0.8);
-        vanRoofSign.scale.set(3.4, 0.75, 1);
-        scene.add(vanRoofSign);
+    function removeColliderByTag(tag) {
+        for (let i = colliders.length - 1; i >= 0; i--) {
+            if (colliders[i].tag === tag) {
+                colliders.splice(i, 1);
+            }
+        }
+    }
 
-        // Glowing Crimson Villain Headlights
-        const headLight = new THREE.PointLight(0xef4444, 1.8, 18);
-        headLight.position.set(vx, 1.3, vz - 4.4);
-        scene.add(headLight);
+    function createBox(w, h, d, x, y, z, mat, solid = true, tag = '') {
+        const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+        mesh.position.set(x, y, z);
+        mesh.castShadow = true;
+        mesh.receiveShadow = true;
+        scene.add(mesh);
+        if (solid) {
+            addCollider(x - w / 2, x + w / 2, y - h / 2, y + h / 2, z - d / 2, z + d / 2, mesh, tag);
+        }
+        return mesh;
+    }
 
-        // Rear Double Freezer Doors (at vz + 3.8, locked by Van Key!)
-        const doorMat = new THREE.MeshStandardMaterial({ color: 0x991b1b, roughness: 0.4 });
-        vanLeftDoor = createBox(1.65, 2.2, 0.2, vx - 0.85, 1.85, vz + 3.75, doorMat, true, 'van_door');
-        vanRightDoor = createBox
+    function registerInteractable(mesh, type, label, data = {}) {
+        interactables.push({ mesh, type, label, data });
+    }
+
+    // --- BUILD THE NEIGHBORHOOD ENVIRONMENT ---
+    let vanLeftDoor, vanRightDoor, iceCageMesh, chainMesh, charlieGroup, shedDoorMesh, dinerDoorMesh;
+
+    function buildNeighborhood() {
+        // 1. Ground: Grass & Main Asphalt Road
+        const grassMat = new THREE.MeshStandardMaterial({ map: texGrass, roughness: 0.9 });
+        const ground = new THREE.Mesh(new THREE.PlaneGeometry(110, 110), grassMat);
+        ground.rotation.x = -Math.PI / 2;
+        ground.receiveShadow = true;
+        scene.add(ground);
+
+        const roadMat = new THREE.MeshStandardMaterial({ map: texAsphalt, roughness: 0.85 });
+        const road = new THREE.Mesh(new THREE.PlaneGeometry(12, 92), roadMat);
+        road.rotation.x = -Math.PI / 2;
+        road.position.set(2, 0.02, 0);
+        road.receiveShadow = true;
+        scene.add(road);
+
+        // Perimeter Neighborhood Fences
+        const fenceMat = new THREE.MeshStandardMaterial({ map: texWood, roughness: 0.85 });
+        createBox(86, 3.6, 0.6, 0, 1.8, -42, fenceMat);
+        createBox(86, 3.6, 0.6, 0, 1.8, 42, fenceMat);
+        createBox(0.6, 3.6, 84, -42, 1.8, 0, fenceMat);
+        createBox(0.6, 3.6, 84, 42, 1.8, 0, fenceMat);
+
+        // Streetlights with warm atmospheric pools
+        const poleMat = new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.6, roughness: 0.4 });
+        const lampPositions = [[-4.5, -24], [8.5, -10], [-4.5, 4], [8.5, 22]];
+        lampPositions.forEach(([lx, lz]) => {
+            createBox(0.25, 5.5, 0.25, lx
