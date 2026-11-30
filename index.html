@@ -1121,4 +1121,1164 @@
         const poleMat = new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.6, roughness: 0.4 });
         const lampPositions = [[-4.5, -24], [8.5, -10], [-4.5, 4], [8.5, 22]];
         lampPositions.forEach(([lx, lz]) => {
-            createBox(0.25, 5.5, 0.25, lx
+            createBox(0.25, 5.5, 0.25, lx, 2.75, lz, poleMat);
+            const bulb = new THREE.Mesh(
+                new THREE.SphereGeometry(0.28, 10, 10),
+                new THREE.MeshBasicMaterial({ color: 0xfef08a })
+            );
+            bulb.position.set(lx, 5.6, lz);
+            scene.add(bulb);
+            const pt = new THREE.PointLight(0xfde68a, 1.15, 20);
+            pt.position.set(lx, 5.2, lz);
+            scene.add(pt);
+        });
+
+        // 2. STARTING SAFE ZONE: TREEHOUSE LOOKOUT (West: x = -22, z = -18)
+        buildTreehouse(-22, -18);
+
+        // 3. ZONE 2: CREEPY NEIGHBORHOOD DINER (East: x = 22, z = -16)
+        buildDiner(22, -16);
+
+        // 4. ZONE 3: PLAYGROUND & LOCKED TOOL SHED (West-South: x = -20, z = 18)
+        buildPlayground(-20, 18);
+
+        // 5. ZONE 4: EGVILLIAN_YT'S VILLAIN ICE CREAM VAN (Parked on Road: x = 2.5, z = 10)
+        buildIceCreamVan(2.5, 10);
+
+        // 6. HIDING SPOTS (Wardrobe in Treehouse, Locker in Diner, Dumpster behind Diner)
+        createHidingSpot('wardrobe_tree', 'Wooden Wardrobe', new THREE.Vector3(-24.8, 1.5, -20.5), new THREE.Vector3(-23.2, 1.5, -20.5));
+        createHidingSpot('locker_diner', 'Diner Freezer Locker', new THREE.Vector3(27.5, 1.5, -21.0), new THREE.Vector3(25.8, 1.5, -21.0));
+        createHidingSpot('dumpster_alley', 'Alleyway Dumpster', new THREE.Vector3(14.5, 1.5, 2.0), new THREE.Vector3(12.5, 1.5, 2.0));
+    }
+
+    function buildTreehouse(tx, tz) {
+        const woodMat = new THREE.MeshStandardMaterial({ map: texWood, roughness: 0.85 });
+        const leafMat = new THREE.MeshStandardMaterial({ color: 0x163828, roughness: 0.9 });
+
+        // Giant Oak Trunk & Canopy
+        const trunk = new THREE.Mesh(new THREE.CylinderGeometry(1.4, 1.8, 11, 12), woodMat);
+        trunk.position.set(tx - 4.2, 5.5, tz);
+        scene.add(trunk);
+
+        const canopy = new THREE.Mesh(new THREE.SphereGeometry(5.5, 14, 12), leafMat);
+        canopy.position.set(tx - 3.5, 10.5, tz);
+        scene.add(canopy);
+
+        // Treehouse Cabin Walls (Open doorway facing East toward ramp)
+        createBox(7, 0.3, 7, tx, 0.15, tz, woodMat); // Floor
+        createBox(7.4, 0.35, 7.4, tx, 3.6, tz, woodMat); // Roof
+        createBox(7, 3.4, 0.3, tx, 1.8, tz - 3.4, woodMat); // North Wall
+        createBox(7, 3.4, 0.3, tx, 1.8, tz + 3.4, woodMat); // South Wall
+        createBox(0.3, 3.4, 7, tx - 3.4, 1.8, tz, woodMat); // West Wall
+        // East Wall with wide doorway opening
+        createBox(0.3, 3.4, 2.3, tx + 3.4, 1.8, tz - 2.35, woodMat);
+        createBox(0.3, 3.4, 2.3, tx + 3.4, 1.8, tz + 2.35, woodMat);
+
+        // Warm Lantern Light inside Treehouse
+        const lantern = new THREE.PointLight(0xfbbf24, 1.3, 14);
+        lantern.position.set(tx, 2.9, tz);
+        scene.add(lantern);
+
+        // Table holding the Wooden Slingshot
+        createBox(1.8, 0.85, 1.0, tx - 1.5, 0.42, tz + 1.8, woodMat);
+        spawnPickup('slingshot', 'Wooden Slingshot', '🪃', new THREE.Vector3(tx - 1.5, 1.05, tz + 1.8));
+    }
+
+    function buildDiner(dx, dz) {
+        const brickMat = new THREE.MeshStandardMaterial({ map: texBrick, roughness: 0.8 });
+        const floorMat = new THREE.MeshStandardMaterial({ color: 0x27272a, roughness: 0.7 });
+        const neonMat = new THREE.MeshBasicMaterial({ color: 0xff7eb6 });
+
+        // Diner Floor & Ceiling
+        createBox(14, 0.25, 14, dx, 0.12, dz, floorMat);
+        createBox(14.4, 0.4, 14.4, dx, 4.2, dz, brickMat);
+
+        // North, South, East Walls
+        createBox(14, 4.0, 0.4, dx, 2.1, dz - 6.8, brickMat);
+        createBox(14, 4.0, 0.4, dx, 2.1, dz + 6.8, brickMat);
+        createBox(0.4, 4.0, 14, dx + 6.8, 2.1, dz, brickMat);
+
+        // West Front Wall with Doorway & Crouch Vent Tunnel!
+        createBox(0.4, 4.0, 4.8, dx - 6.8, 2.1, dz - 4.4, brickMat);
+        createBox(0.4, 4.0, 3.2, dx - 6.8, 2.1, dz + 1.6, brickMat);
+        // Low Crouch Vent Opening at z = dz + 4.8 (height 1.25m -> only passable while crouching!)
+        createBox(0.4, 2.6, 2.4, dx - 6.8, 2.8, dz + 4.8, brickMat);
+
+        // Swinging Diner Door
+        const doorMat = new THREE.MeshStandardMaterial({ color: 0x7dd3fc, transparent: true, opacity: 0.65 });
+        dinerDoorMesh = createBox(0.25, 3.2, 1.8, dx - 6.8, 1.7, dz - 1.0, doorMat, true, 'diner_door');
+        registerInteractable(dinerDoorMesh, 'swing_door', 'Diner Front Door', { isOpen: false, closedX: dx - 6.8, closedZ: dz - 1.0 });
+
+        // Neon Diner Sign
+        createBox(0.3, 0.9, 5.2, dx - 7.1, 3.6, dz, neonMat, false);
+        const dinerLight = new THREE.PointLight(0xff7eb6, 1.4, 18);
+        dinerLight.position.set(dx, 3.4, dz);
+        scene.add(dinerLight);
+
+        // Diner Counter & Booths
+        const counterMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.3 });
+        createBox(1.4, 1.05, 8.5, dx + 1.5, 0.6, dz - 1.2, counterMat);
+
+        // KEY ITEM 1: Ice Cream Van Key on Diner Counter
+        spawnPickup('van_key', 'Ice Cream Van Key', '🔑', new THREE.Vector3(dx + 1.5, 1.3, dz - 2.5));
+
+        // KEY ITEM 2: Thermal Blowtorch in Diner Back Corner
+        createBox(1.5, 0.9, 1.5, dx + 5.2, 0.5, dz + 5.2, counterMat);
+        spawnPickup('blowtorch', 'Thermal Blowtorch', '🔥', new THREE.Vector3(dx + 5.2, 1.15, dz + 5.2));
+    }
+
+    function buildPlayground(px, pz) {
+        const metalMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, metalness: 0.5, roughness: 0.4 });
+        const slideMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, roughness: 0.35 });
+        const shedMat = new THREE.MeshStandardMaterial({ map: texWood, roughness: 0.85 });
+
+        // Climbing Tower & Ramp to Slide Platform (z = pz - 4)
+        createBox(3.2, 0.25, 3.2, px, 2.2, pz - 4, metalMat); // Top Platform
+        // Walkable Ramp leading up to platform
+        const ramp = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.2, 5.2), slideMat);
+        ramp.position.set(px + 2.6, 1.1, pz - 4);
+        ramp.rotation.z = 0.41;
+        scene.add(ramp);
+        // Stair steps collider approximation so player walks smoothly up
+        createBox(1.6, 0.7, 2.2, px + 3.8, 0.35, pz - 4, slideMat);
+        createBox(1.6, 1.4, 2.2, px + 2.4, 0.7, pz - 4, slideMat);
+        createBox(1.6, 2.1, 2.2, px + 1.1, 1.05, pz - 4, slideMat);
+
+        // KEY ITEM 3: Rusty Padlock Key on top of Slide Platform
+        spawnPickup('padlock_key', 'Rusty Padlock Key', '🗝️', new THREE.Vector3(px - 0.5, 2.55, pz - 4));
+
+        // Locked Tool Shed (z = pz + 5)
+        const sx = px - 1, sz = pz + 5;
+        createBox(5.2, 0.2, 5.2, sx, 0.1, sz, shedMat);
+        createBox(5.5, 0.3, 5.5, sx, 3.3, sz, shedMat);
+        createBox(5.2, 3.1, 0.3, sx, 1.6, sz + 2.5, shedMat); // South
+        createBox(0.3, 3.1, 5.2, sx - 2.5, 1.6, sz, shedMat); // West
+        createBox(0.3, 3.1, 5.2, sx + 2.5, 1.6, sz, shedMat); // East
+        // North wall with locked shed door
+        createBox(1.8, 3.1, 0.3, sx - 1.7, 1.6, sz - 2.5, shedMat);
+        createBox(1.8, 3.1, 0.3, sx + 1.7, 1.6, sz - 2.5, shedMat);
+
+        const lockDoorMat = new THREE.MeshStandardMaterial({ color: 0x991b1b, roughness: 0.6 });
+        shedDoorMesh = createBox(1.6, 3.0, 0.25, sx, 1.55, sz - 2.5, lockDoorMat, true, 'shed_door');
+        registerInteractable(shedDoorMesh, 'shed_door', 'Locked Tool Shed [Requires Rusty Padlock Key]');
+
+        // KEY ITEM 4: Heavy Bolt Cutters inside the Tool Shed
+        spawnPickup('bolt_cutters', 'Heavy Bolt Cutters', '✂️', new THREE.Vector3(sx, 1.1, sz + 1.0));
+    }
+
+    function buildIceCreamVan(vx, vz) {
+        const vanBodyMat = new THREE.MeshStandardMaterial({ map: texVan, roughness: 0.42 });
+        const roofMat = new THREE.MeshStandardMaterial({ color: 0x181b24, roughness: 0.5 });
+        const crimsonTrimMat = new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.35 });
+        const glassMat = new THREE.MeshStandardMaterial({ color: 0x090d16, roughness: 0.15, metalness: 0.85 });
+
+        // Van Chassis / Floor
+        createBox(3.6, 0.35, 7.6, vx, 0.65, vz, roofMat);
+        // Van Roof
+        createBox(3.7, 0.3, 7.7, vx, 3.15, vz, roofMat);
+        // Side Walls
+        createBox(0.22, 2.4, 7.6, vx - 1.75, 1.85, vz, vanBodyMat);
+        createBox(0.22, 2.4, 7.6, vx + 1.75, 1.85, vz, vanBodyMat);
+        // Front Cab Nose & Windshield (facing North -Z)
+        createBox(3.6, 1.4, 1.4, vx, 1.2, vz - 3.3, crimsonTrimMat);
+        createBox(3.2, 1.1, 0.2, vx, 2.3, vz - 3.6, glassMat);
+
+        // Giant Villain Ice Cream Cone & EGVILLIAN_YT Roof Sign
+        const cone = new THREE.Mesh(
+            new THREE.ConeGeometry(0.55, 1.4, 12),
+            new THREE.MeshStandardMaterial({ color: 0x1e293b })
+        );
+        cone.rotation.x = Math.PI;
+        cone.position.set(vx, 4.0, vz - 0.8);
+        scene.add(cone);
+
+        const scoop = new THREE.Mesh(
+            new THREE.SphereGeometry(0.65, 14, 14),
+            new THREE.MeshStandardMaterial({ color: 0xdc2626, emissive: 0x991b1b, emissiveIntensity: 0.5 })
+        );
+        scoop.position.set(vx, 4.75, vz - 0.8);
+        scene.add(scoop);
+
+        const vanRoofSign = createTextSprite(
+            'EGVILLIAN_YT',
+            'rgba(10, 12, 18, 0.94)',
+            '#ef4444',
+            '#ffffff',
+            560,
+            120
+        );
+        vanRoofSign.position.set(vx, 5.75, vz - 0.8);
+        vanRoofSign.scale.set(3.4, 0.75, 1);
+        scene.add(vanRoofSign);
+
+        // Glowing Crimson Villain Headlights
+        const headLight = new THREE.PointLight(0xef4444, 1.8, 18);
+        headLight.position.set(vx, 1.3, vz - 4.4);
+        scene.add(headLight);
+
+        // Rear Double Freezer Doors (at vz + 3.8, locked by Van Key!)
+        const doorMat = new THREE.MeshStandardMaterial({ color: 0x991b1b, roughness: 0.4 });
+        vanLeftDoor = createBox(1.65, 2.2, 0.2, vx - 0.85, 1.85, vz + 3.75, doorMat, true, 'van_door');
+        vanRightDoor = createBox(1.65, 2.2, 0.2, vx + 0.85, 1.85, vz + 3.75, doorMat, true, 'van_door');
+        registerInteractable(vanLeftDoor, 'van_door', 'EGVILLIAN_YT Van Doors [Requires Ice Cream Van Key]');
+        registerInteractable(vanRightDoor, 'van_door', 'EGVILLIAN_YT Van Doors [Requires Ice Cream Van Key]');
+
+        // Interior Van Light
+        const vanLight = new THREE.PointLight(0x7dd3fc, 1.4, 9);
+        vanLight.position.set(vx, 2.7, vz + 1.0);
+        scene.add(vanLight);
+
+        // CHARLIE TRAPPED INSIDE ICE CAGE + STEEL CHAIN (at vz + 0.5)
+        charlieGroup = new THREE.Group();
+        const boyShirt = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.28, 0.3, 0.95, 10),
+            new THREE.MeshStandardMaterial({ color: 0x3b82f6 })
+        );
+        boyShirt.position.y = 1.25;
+        const boyHead = new THREE.Mesh(
+            new THREE.SphereGeometry(0.26, 12, 12),
+            new THREE.MeshStandardMaterial({ color: 0xfde68a })
+        );
+        boyHead.position.y = 1.95;
+        charlieGroup.add(boyShirt, boyHead);
+        charlieGroup.position.set(vx, 0.4, vz + 0.4);
+        scene.add(charlieGroup);
+
+        // Translucent Ice Block Cage around Charlie (Melted by Blowtorch!)
+        const iceMat = new THREE.MeshStandardMaterial({
+            map: texIce,
+            transparent: true,
+            opacity: 0.72,
+            roughness: 0.15
+        });
+        iceCageMesh = createBox(1.6, 1.85, 1.6, vx, 1.75, vz + 0.4, iceMat, true, 'ice_cage');
+        registerInteractable(iceCageMesh, 'ice_cage', 'Frozen Ice Cage [Use Thermal Blowtorch]');
+
+        // Steel Chain Padlock around Charlie (Cut by Bolt Cutters after Ice Melts!)
+        const chainMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.85, roughness: 0.25 });
+        chainMesh = createBox(1.1, 0.35, 1.1, vx, 1.55, vz + 0.4, chainMat, false, 'steel_chain');
+        registerInteractable(chainMesh, 'steel_chain', 'Heavy Steel Chain [Use Bolt Cutters]');
+    }
+
+    function spawnPickup(id, name, icon, pos) {
+        const colorMap = {
+            van_key: 0xfacc15,
+            padlock_key: 0xf97316,
+            blowtorch: 0xef4444,
+            bolt_cutters: 0x38bdf8,
+            slingshot: 0xa855f7
+        };
+        const geo = (id === 'blowtorch' || id === 'bolt_cutters')
+            ? new THREE.CylinderGeometry(0.14, 0.16, 0.65, 10)
+            : new THREE.BoxGeometry(0.42, 0.22, 0.26);
+        const mat = new THREE.MeshStandardMaterial({
+            color: colorMap[id] || 0xffffff,
+            emissive: colorMap[id] || 0x222222,
+            emissiveIntensity: 0.35,
+            roughness: 0.3
+        });
+        const mesh = new THREE.Mesh(geo, mat);
+        mesh.position.copy(pos);
+        scene.add(mesh);
+
+        const item = { id, name, icon, mesh, pos: pos.clone(), isHeld: false };
+        pickupItems.push(item);
+        registerInteractable(mesh, 'pickup', `Pick up ${name}`, { item });
+    }
+
+    function createHidingSpot(id, name, insidePos, exitPos) {
+        const mat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.7 });
+        const mesh = createBox(1.5, 2.4, 1.5, insidePos.x, 1.2, insidePos.z, mat, false);
+        const spot = { id, name, insidePos, exitPos, mesh };
+        hidingSpots.push(spot);
+        registerInteractable(mesh, 'hide', `Hide inside ${name}`, { spot });
+    }
+
+    // --- EGVILLIAN_YT (THE EVIL ICE CREAM MAN - 3D CHARACTER + AI) ---
+    const rodGroup = new THREE.Group();
+    let rodHeadGroup, rodLeftLeg, rodRightLeg, rodLeftArm, rodRightArm;
+
+    function buildRodCharacter() {
+        const darkPantsMat = new THREE.MeshStandardMaterial({ color: 0x0f1117, roughness: 0.6 });
+        const coatMat = new THREE.MeshStandardMaterial({ map: texEgCoat, roughness: 0.45 });
+        const crimsonTrimMat = new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.35 });
+        const maskMat = new THREE.MeshStandardMaterial({ map: texEgMask, roughness: 0.3 });
+
+        // Legs
+        rodLeftLeg = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.12, 1.05, 10), darkPantsMat);
+        rodLeftLeg.position.set(-0.22, 0.52, 0);
+        rodGroup.add(rodLeftLeg);
+
+        rodRightLeg = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.12, 1.05, 10), darkPantsMat);
+        rodRightLeg.position.set(0.22, 0.52, 0);
+        rodGroup.add(rodRightLeg);
+
+        // Tall Villain Trench-Coat Torso with YouTube Play-Button Emblem
+        const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.35, 1.32, 14), coatMat);
+        torso.position.y = 1.66;
+        torso.rotation.y = -Math.PI / 2;
+        torso.castShadow = true;
+        rodGroup.add(torso);
+
+        // Crimson Villain Collar / Scarf
+        const collar = new THREE.Mesh(new THREE.TorusGeometry(0.26, 0.06, 8, 16), crimsonTrimMat);
+        collar.rotation.x = Math.PI / 2;
+        collar.position.set(0, 2.28, 0);
+        rodGroup.add(collar);
+
+        // Arms
+        rodLeftArm = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.1, 1.05, 10), darkPantsMat);
+        rodLeftArm.position.set(-0.48, 1.65, 0);
+        rodGroup.add(rodLeftArm);
+
+        rodRightArm = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.1, 1.05, 10), darkPantsMat);
+        rodRightArm.position.set(0.48, 1.65, 0);
+        rodGroup.add(rodRightArm);
+
+        // Sleek Black-and-Crimson Villain Hood/Mask Head
+        rodHeadGroup = new THREE.Group();
+        rodHeadGroup.position.set(0, 2.62, 0);
+
+        const headMesh = new THREE.Mesh(new THREE.SphereGeometry(0.35, 18, 18), maskMat);
+        headMesh.scale.set(0.94, 1.15, 0.96);
+        headMesh.rotation.y = -Math.PI / 2;
+        rodHeadGroup.add(headMesh);
+
+        // Glowing Crimson Villain Eyes
+        const eyeMat = new THREE.MeshBasicMaterial({ color: 0xff1e1e });
+        const eyeL = new THREE.Mesh(new THREE.SphereGeometry(0.06, 8, 8), eyeMat);
+        eyeL.position.set(-0.12, 0.08, 0.31);
+        const eyeR = new THREE.Mesh(new THREE.SphereGeometry(0.06, 8, 8), eyeMat);
+        eyeR.position.set(0.12, 0.08, 0.31);
+        rodHeadGroup.add(eyeL, eyeR);
+
+        // Subtle red glow around EGvillian_yt's eyes
+        const eyeGlow = new THREE.PointLight(0xef4444, 0.85, 5.5);
+        eyeGlow.position.set(0, 0.1, 0.45);
+        rodHeadGroup.add(eyeGlow);
+
+        // Villain Cap
+        const hat = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.29, 0.22, 12), crimsonTrimMat);
+        hat.position.set(0.04, 0.38, 0);
+        hat.rotation.z = -0.14;
+        rodHeadGroup.add(hat);
+
+        rodGroup.add(rodHeadGroup);
+
+        // Floating 3D Nametag Sprite above EGvillian_yt's head
+        const nameTag = createTextSprite(
+            'EGvillian_yt',
+            'rgba(10, 12, 18, 0.9)',
+            '#ef4444',
+            '#f8fafc',
+            480,
+            112
+        );
+        nameTag.position.set(0, 3.48, 0);
+        nameTag.scale.set(2.1, 0.5, 1);
+        rodGroup.add(nameTag);
+
+        rodGroup.position.set(6, 0, -4);
+        scene.add(rodGroup);
+    }
+
+    const rodAI = {
+        state: 'PATROL', // PATROL | INVESTIGATE | CHASE | STUNNED
+        waypoints: [
+            new THREE.Vector3(6, 0, -14),
+            new THREE.Vector3(12, 0, -16),
+            new THREE.Vector3(6, 0, 2),
+            new THREE.Vector3(-8, 0, 14),
+            new THREE.Vector3(-12, 0, -6),
+            new THREE.Vector3(2, 0, -24)
+        ],
+        wpIndex: 0,
+        targetPos: new THREE.Vector3(6, 0, -14),
+        stateTimer: 0,
+        walkCycle: 0,
+        stepSoundTimer: 0
+    };
+
+    const EG_TAUNTS = {
+        spot: [
+            '🎬 EGvillian_yt: "Welcome to my stream, kid!"',
+            '🎬 EGvillian_yt: "You can’t unsubscribe from this!"',
+            '🎬 EGvillian_yt: "Smile for the camera, freeze-pop!"',
+            '🎬 EGvillian_yt: "Live on air—nowhere to run!"'
+        ],
+        lost: [
+            '🎬 EGvillian_yt: "Come out, we’re losing viewers!"',
+            '🎬 EGvillian_yt: "I know you’re hiding somewhere..."',
+            '🎬 EGvillian_yt: "Don’t touch that dial—I’ll find you!"'
+        ],
+        stunned: [
+            '🎬 EGvillian_yt: "Ow! My setup!"',
+            '🎬 EGvillian_yt: "Hey! That hit my villain mask!"',
+            '🎬 EGvillian_yt: "Buffer lag!! Wait till I recover!"'
+        ]
+    };
+
+    function sayEgTaunt(category) {
+        const list = EG_TAUNTS[category];
+        if (!list || list.length === 0) return;
+        const line = list[Math.floor(Math.random() * list.length)];
+        showToast(line);
+    }
+
+    function alertRodToNoise(noisePos, radius) {
+        const diff = DIFFICULTIES[selectedDifficulty];
+        if (diff.hearingMult <= 0) return;
+        const dist = rodGroup.position.distanceTo(noisePos);
+        if (dist <= radius * diff.hearingMult && rodAI.state !== 'CHASE' && rodAI.state !== 'STUNNED') {
+            rodAI.state = 'INVESTIGATE';
+            rodAI.targetPos.copy(noisePos);
+            rodAI.targetPos.y = 0;
+            rodAI.stateTimer = 5.5;
+            showToast('⚠️ EGvillian_yt heard a noise and is coming to investigate!');
+        }
+    }
+
+    function updateRodAI(dt) {
+        const diff = DIFFICULTIES[selectedDifficulty];
+        const rodPos = rodGroup.position;
+        const playerGround = new THREE.Vector3(player.pos.x, 0, player.pos.z);
+        const distToPlayer = rodPos.distanceTo(playerGround);
+
+        // Spatial Jingle & Heartbeat
+        audio.updateSpatialJingle(dt, distToPlayer, rodAI.state);
+        const dangerIntensity = rodAI.state === 'CHASE' ? 1.0 : Math.max(0, 1 - distToPlayer / 20);
+        audio.updateHeartbeat(dt, dangerIntensity);
+
+        // Screen Vignettes
+        document.getElementById('chase-vignette').style.opacity = rodAI.state === 'CHASE' ? '0.85' : '0';
+        document.getElementById('frost-vignette').style.opacity =
+            (!player.isHiding && distToPlayer < 12 && rodAI.state !== 'STUNNED')
+                ? ((12 - distToPlayer) / 12 * 0.7).toFixed(2)
+                : '0';
+
+        // Update HUD status pill
+        const statusEl = document.getElementById('rod-status');
+        if (rodAI.state === 'CHASE') {
+            statusEl.textContent = '🚨 EGVILLIAN_YT SPOTTED YOU!';
+            statusEl.className = 'rod-alert chase';
+        } else if (rodAI.state === 'STUNNED') {
+            statusEl.textContent = `💫 STUNNED EGVILLIAN_YT (${Math.ceil(rodAI.stateTimer)}s)`;
+            statusEl.className = 'rod-alert stunned';
+        } else if (rodAI.state === 'INVESTIGATE') {
+            statusEl.textContent = '👂 EGvillian_yt Investigating...';
+            statusEl.className = 'rod-alert';
+        } else {
+            statusEl.textContent = '🎬 EGvillian_yt: Patrolling';
+            statusEl.className = 'rod-alert';
+        }
+
+        // Handle Stunned State
+        if (rodAI.state === 'STUNNED') {
+            rodAI.stateTimer -= dt;
+            rodHeadGroup.rotation.z = Math.sin(performance.now() * 0.02) * 0.35;
+            if (rodAI.stateTimer <= 0) {
+                rodHeadGroup.rotation.z = 0;
+                rodAI.state = 'PATROL';
+                rodAI.targetPos.copy(rodAI.waypoints[rodAI.wpIndex]);
+            }
+            return;
+        }
+
+        // Vision Cone Check (if player is not hiding and not in Ghost mode)
+        if (diff.canCatch && !player.isHiding) {
+            const toPlayer = new THREE.Vector3().subVectors(playerGround, rodPos);
+            const flatDist = toPlayer.length();
+            const effectiveVisionDist = player.isCrouching ? diff.visionDist * 0.62 : diff.visionDist;
+
+            if (flatDist < effectiveVisionDist) {
+                toPlayer.normalize();
+                const rodForward = new THREE.Vector3(0, 0, 1).applyAxisAngle(new THREE.Vector3(0, 1, 0), rodGroup.rotation.y);
+                const dot = rodForward.dot(toPlayer);
+                if (dot > Math.cos(diff.visionAngle)) {
+                    const ray = new THREE.Raycaster(
+                        new THREE.Vector3(rodPos.x, 2.2, rodPos.z),
+                        toPlayer,
+                        0.5,
+                        flatDist
+                    );
+                    const wallMeshes = colliders.map(c => c.mesh).filter(Boolean);
+                    const hits = ray.intersectObjects(wallMeshes, false);
+                    if (hits.length === 0) {
+                        if (rodAI.state !== 'CHASE') {
+                            sayEgTaunt('spot');
+                        }
+                        rodAI.state = 'CHASE';
+                        rodAI.targetPos.copy(playerGround);
+                        rodAI.stateTimer = 4.0;
+                    }
+                }
+            }
+        }
+
+        // State Behavior & Speed
+        let moveSpeed = diff.rodWalk;
+        if (rodAI.state === 'CHASE') {
+            moveSpeed = diff.rodChase;
+            if (!player.isHiding) {
+                rodAI.targetPos.copy(playerGround);
+            } else {
+                rodAI.state = 'INVESTIGATE';
+                rodAI.stateTimer = 3.0;
+                sayEgTaunt('lost');
+            }
+            rodAI.stateTimer -= dt;
+            if (rodAI.stateTimer <= 0 && distToPlayer > 18) {
+                rodAI.state = 'PATROL';
+                rodAI.targetPos.copy(rodAI.waypoints[rodAI.wpIndex]);
+                sayEgTaunt('lost');
+            }
+        } else if (rodAI.state === 'INVESTIGATE') {
+            moveSpeed = diff.rodWalk * 1.25;
+            rodAI.stateTimer -= dt;
+            if (rodAI.stateTimer <= 0 || rodPos.distanceTo(rodAI.targetPos) < 1.2) {
+                rodAI.state = 'PATROL';
+                rodAI.targetPos.copy(rodAI.waypoints[rodAI.wpIndex]);
+                sayEgTaunt('lost');
+            }
+        } else {
+            // PATROL
+            if (rodPos.distanceTo(rodAI.targetPos) < 1.3) {
+                rodAI.wpIndex = (rodAI.wpIndex + 1) % rodAI.waypoints.length;
+                rodAI.targetPos.copy(rodAI.waypoints[rodAI.wpIndex]);
+            }
+        }
+
+        // Move toward targetPos with smooth rotation & wall slide
+        const dir = new THREE.Vector3().subVectors(rodAI.targetPos, rodPos);
+        dir.y = 0;
+        if (dir.lengthSq() > 0.04) {
+            dir.normalize();
+            const targetYaw = Math.atan2(dir.x, dir.z);
+            let diffYaw = targetYaw - rodGroup.rotation.y;
+            while (diffYaw > Math.PI) diffYaw -= Math.PI * 2;
+            while (diffYaw < -Math.PI) diffYaw += Math.PI * 2;
+            rodGroup.rotation.y += diffYaw * Math.min(1, dt * 6);
+
+            const nextX = rodPos.x + dir.x * moveSpeed * dt;
+            const nextZ = rodPos.z + dir.z * moveSpeed * dt;
+
+            if (!checkCircleCollision(nextX, rodPos.z, 0.55, 2.6)) rodPos.x = nextX;
+            else rodAI.wpIndex = (rodAI.wpIndex + 1) % rodAI.waypoints.length;
+
+            if (!checkCircleCollision(rodPos.x, nextZ, 0.55, 2.6)) rodPos.z = nextZ;
+            else rodAI.wpIndex = (rodAI.wpIndex + 1) % rodAI.waypoints.length;
+
+            // Animate Limbs
+            rodAI.walkCycle += dt * moveSpeed * 2.4;
+            rodLeftLeg.rotation.x = Math.sin(rodAI.walkCycle) * 0.6;
+            rodRightLeg.rotation.x = -Math.sin(rodAI.walkCycle) * 0.6;
+            rodLeftArm.rotation.x = -Math.sin(rodAI.walkCycle) * 0.45;
+            rodRightArm.rotation.x = Math.sin(rodAI.walkCycle) * 0.45;
+
+            rodAI.stepSoundTimer -= dt * (moveSpeed / 3);
+            if (rodAI.stepSoundTimer <= 0) {
+                rodAI.stepSoundTimer = 0.55;
+                audio.footstep(false, false, distToPlayer);
+            }
+        }
+
+        // Capture Check!
+        if (diff.canCatch && !player.isHiding && distToPlayer < 1.55) {
+            handlePlayerCaptured();
+        }
+    }
+
+    // --- PLAYER CONTROLLER & INTERACTION SYSTEM ---
+    const player = {
+        pos: new THREE.Vector3(-21.5, 1.75, -18),
+        velY: 0,
+        yaw: -Math.PI / 2,
+        pitch: 0,
+        height: 1.75,
+        radius: 0.42,
+        stamina: 100,
+        isCrouching: false,
+        isHiding: false,
+        currentSpot: null,
+        heldItem: null,
+        lives: 3,
+        flashlightOn: true,
+        stepTimer: 0
+    };
+
+    const keys = {};
+    let gameActive = false;
+    let isPointerLocked = false;
+    let toastTimeout = null;
+
+    function showToast(msg) {
+        const el = document.getElementById('toast-msg');
+        el.textContent = msg;
+        el.classList.add('visible');
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => el.classList.remove('visible'), 3400);
+    }
+
+    function updateHeldItemUI() {
+        const iconEl = document.getElementById('held-icon');
+        const nameEl = document.getElementById('held-name');
+        const hintEl = document.getElementById('held-hint');
+        if (player.heldItem) {
+            iconEl.textContent = player.heldItem.icon;
+            nameEl.textContent = player.heldItem.name;
+            hintEl.textContent = player.heldItem.id === 'slingshot'
+                ? '[Click / E] Fire  •  [G] Drop'
+                : '[E] Use on Lock  •  [G] Drop';
+        } else {
+            iconEl.textContent = '✋';
+            nameEl.textContent = 'Empty Hands';
+            hintEl.textContent = '[E] Pick up  •  [G] Drop';
+        }
+    }
+
+    function checkCircleCollision(x, z, radius, checkHeight) {
+        for (let i = 0; i < colliders.length; i++) {
+            const c = colliders[i];
+            if (c.minY >= checkHeight || c.maxY <= 0.25) continue;
+            const closestX = Math.max(c.minX, Math.min(x, c.maxX));
+            const closestZ = Math.max(c.minZ, Math.min(z, c.maxZ));
+            const dx = x - closestX;
+            const dz = z - closestZ;
+            if (dx * dx + dz * dz < radius * radius) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    function updatePlayer(dt) {
+        if (player.isHiding) {
+            camera.position.copy(player.currentSpot.insidePos);
+            camera.rotation.order = 'YXZ';
+            camera.rotation.y = player.yaw;
+            camera.rotation.x = player.pitch;
+            return;
+        }
+
+        // Crouch Height Transition
+        const targetHeight = player.isCrouching ? 0.95 : 1.75;
+        player.height += (targetHeight - player.height) * Math.min(1, dt * 12);
+
+        // Movement Input
+        let forward = 0;
+        let right = 0;
+        if (keys['KeyW'] || keys['ArrowUp']) forward += 1;
+        if (keys['KeyS'] || keys['ArrowDown']) forward -= 1;
+        if (keys['KeyD']) right += 1;
+        if (keys['KeyA']) right -= 1;
+
+        // Keyboard Camera Turn Fallback (Left/Right Arrow keys)
+        const turnSpeed = 2.1;
+        if (keys['ArrowLeft']) player.yaw += turnSpeed * dt;
+        if (keys['ArrowRight']) player.yaw -= turnSpeed * dt;
+
+        const isMoving = forward !== 0 || right !== 0;
+        const wantsSprint = (keys['ShiftLeft'] || keys['ShiftRight']) && isMoving && !player.isCrouching && player.stamina > 2;
+
+        let speed = 4.3;
+        if (player.isCrouching) speed = 2.25;
+        else if (wantsSprint) speed = 7.1;
+
+        // Stamina & Noise Generation
+        if (wantsSprint) {
+            player.stamina = Math.max(0, player.stamina - 28 * dt);
+            alertRodToNoise(player.pos, 15);
+        } else {
+            player.stamina = Math.min(100, player.stamina + 18 * dt);
+        }
+        document.getElementById('stamina-fill').style.width = `${player.stamina}%`;
+        document.getElementById('stamina-pct').textContent = `${Math.round(player.stamina)}%`;
+
+        if (isMoving) {
+            const len = Math.hypot(forward, right);
+            forward /= len;
+            right /= len;
+
+            const sinY = Math.sin(player.yaw);
+            const cosY = Math.cos(player.yaw);
+            const moveX = (-sinY * forward + cosY * right) * speed * dt;
+            const moveZ = (-cosY * forward - sinY * right) * speed * dt;
+
+            if (!checkCircleCollision(player.pos.x + moveX, player.pos.z, player.radius, player.height)) {
+                player.pos.x += moveX;
+            }
+            if (!checkCircleCollision(player.pos.x, player.pos.z + moveZ, player.radius, player.height)) {
+                player.pos.z += moveZ;
+            }
+
+            // Footstep Audio & Headbob
+            player.stepTimer -= dt * (speed / 4.2);
+            if (player.stepTimer <= 0) {
+                player.stepTimer = 0.48;
+                audio.footstep(true, wantsSprint);
+            }
+        }
+
+        // Apply Camera Transform + Subtle Walk Bob
+        const bobOffset = isMoving ? Math.sin(performance.now() * (wantsSprint ? 0.015 : 0.009)) * 0.045 : 0;
+        camera.position.set(player.pos.x, player.height + bobOffset, player.pos.z);
+        camera.rotation.order = 'YXZ';
+        camera.rotation.y = player.yaw;
+        camera.rotation.x = player.pitch;
+
+        // Update Zone Indicator
+        const x = player.pos.x, z = player.pos.z;
+        let zone = 'Suburban Street';
+        if (x < -16 && z < -12) zone = 'Treehouse Lookout (Safe)';
+        else if (x > 14 && z < -8) zone = 'Creepy Diner';
+        else if (x < -12 && z > 10) zone = 'Playground & Tool Shed';
+        else if (x > -2 && x < 7 && z > 5 && z < 16) zone = "EGVILLIAN_YT's Van";
+        document.getElementById('zone-label').textContent = zone;
+    }
+
+    // --- RAYCAST INTERACTION & PUZZLE LOGIC ---
+    let hoveredInteractable = null;
+
+    function updateRaycastHover() {
+        const reticle = document.getElementById('reticle');
+        const prompt = document.getElementById('interact-prompt');
+
+        if (player.isHiding) {
+            reticle.classList.add('interact');
+            prompt.textContent = 'Press [E] to Exit Hiding Spot';
+            prompt.classList.add('visible');
+            return;
+        }
+
+        const ray = new THREE.Raycaster();
+        ray.setFromCamera(new THREE.Vector2(0, 0), camera);
+        ray.far = 3.6;
+
+        const targetMeshes = interactables.map(it => it.mesh).filter(m => m && m.visible);
+        const hits = ray.intersectObjects(targetMeshes, false);
+
+        if (hits.length > 0) {
+            const hitMesh = hits[0].object;
+            hoveredInteractable = interactables.find(it => it.mesh === hitMesh) || null;
+        } else {
+            hoveredInteractable = null;
+        }
+
+        if (hoveredInteractable) {
+            reticle.classList.add('interact');
+            prompt.textContent = `[E] ${hoveredInteractable.label}`;
+            prompt.classList.add('visible');
+        } else {
+            reticle.classList.remove('interact');
+            prompt.classList.remove('visible');
+        }
+    }
+
+    function dropHeldItem() {
+        if (!player.heldItem) return;
+        const item = player.heldItem;
+        item.isHeld = false;
+        item.mesh.visible = true;
+        const dropDir = new THREE.Vector3(0, 0, -1).applyAxisAngle(new THREE.Vector3(0, 1, 0), player.yaw);
+        item.mesh.position.set(
+            player.pos.x + dropDir.x * 1.1,
+            0.35,
+            player.pos.z + dropDir.z * 1.1
+        );
+        player.heldItem = null;
+        updateHeldItemUI();
+        audio.drop();
+        alertRodToNoise(item.mesh.position, 12);
+        showToast(`Dropped ${item.name} (made a clatter!).`);
+    }
+
+    function triggerInteract() {
+        // Exit Hiding Spot
+        if (player.isHiding) {
+            player.isHiding = false;
+            player.pos.copy(player.currentSpot.exitPos);
+            player.currentSpot = null;
+            document.getElementById('hiding-vignette').style.opacity = '0';
+            showToast('Stepped out of hiding.');
+            return;
+        }
+
+        if (hoveredInteractable) {
+            const { type, data } = hoveredInteractable;
+
+            if (type === 'pickup') {
+                if (player.heldItem) dropHeldItem();
+                const item = data.item;
+                item.isHeld = true;
+                item.mesh.visible = false;
+                player.heldItem = item;
+                if (item.id === 'van_key') puzzleState.vanKeyFound = true;
+                if (item.id === 'blowtorch') puzzleState.blowtorchFound = true;
+                if (item.id === 'padlock_key') puzzleState.padlockKeyFound = true;
+                if (item.id === 'bolt_cutters') puzzleState.boltCuttersFound = true;
+                if (item.id === 'slingshot') puzzleState.slingshotFound = true;
+                updateHeldItemUI();
+                audio.pickup();
+                showToast(`Picked up ${item.name}!`);
+                return;
+            }
+
+            if (type === 'hide') {
+                player.isHiding = true;
+                player.currentSpot = data.spot;
+                document.getElementById('hiding-vignette').style.opacity = '1';
+                showToast(`Hiding inside ${data.spot.name}. Stay quiet!`);
+                return;
+            }
+
+            if (type === 'swing_door') {
+                data.isOpen = !data.isOpen;
+                if (data.isOpen) {
+                    hoveredInteractable.mesh.position.x = data.closedX + 1.1;
+                    hoveredInteractable.mesh.position.z = data.closedZ + 1.0;
+                    hoveredInteractable.mesh.rotation.y = Math.PI / 2;
+                    removeColliderByTag('diner_door');
+                } else {
+                    hoveredInteractable.mesh.position.set(data.closedX, 1.7, data.closedZ);
+                    hoveredInteractable.mesh.rotation.y = 0;
+                    addCollider(data.closedX - 0.2, data.closedX + 0.2, 0.1, 3.3, data.closedZ - 0.9, data.closedZ + 0.9, hoveredInteractable.mesh, 'diner_door');
+                }
+                audio.lockClick(true);
+                alertRodToNoise(player.pos, 14);
+                return;
+            }
+
+            if (type === 'van_door') {
+                if (puzzleState.vanDoorsUnlocked) return;
+                if (player.heldItem && player.heldItem.id === 'van_key') {
+                    puzzleState.vanDoorsUnlocked = true;
+                    vanLeftDoor.visible = false;
+                    vanRightDoor.visible = false;
+                    removeColliderByTag('van_door');
+                    audio.lockClick(true);
+                    alertRodToNoise(player.pos, 18);
+                    showToast('Unlocked EGVILLIAN_YT’s Freezer Van! Charlie is inside the ice cage!');
+                } else {
+                    audio.lockClick(false);
+                    showToast('Locked! You need the Ice Cream Van Key (check the Diner).');
+                }
+                return;
+            }
+
+            if (type === 'shed_door') {
+                if (puzzleState.shedUnlocked) return;
+                if (player.heldItem && player.heldItem.id === 'padlock_key') {
+                    puzzleState.shedUnlocked = true;
+                    shedDoorMesh.visible = false;
+                    removeColliderByTag('shed_door');
+                    audio.lockClick(true);
+                    showToast('Unlocked the Playground Tool Shed! Grab the Bolt Cutters inside.');
+                } else {
+                    audio.lockClick(false);
+                    showToast('Padlocked! Find the Rusty Padlock Key atop the Playground Slide.');
+                }
+                return;
+            }
+
+            if (type === 'ice_cage') {
+                if (puzzleState.iceMelted) return;
+                if (player.heldItem && player.heldItem.id === 'blowtorch') {
+                    puzzleState.iceMelted = true;
+                    iceCageMesh.visible = false;
+                    removeColliderByTag('ice_cage');
+                    audio.blowtorch();
+                    showToast('Ice Cage melted! Now use Heavy Bolt Cutters to snap the steel chain!');
+                } else {
+                    showToast('Solid ice! Find the Thermal Blowtorch in the Diner to melt it.');
+                }
+                return;
+            }
+
+            if (type === 'steel_chain') {
+                if (!puzzleState.iceMelted) {
+                    showToast('Melt the ice block first with the Thermal Blowtorch!');
+                    return;
+                }
+                if (player.heldItem && player.heldItem.id === 'bolt_cutters') {
+                    puzzleState.charlieRescued = true;
+                    chainMesh.visible = false;
+                    triggerVictory();
+                } else {
+                    showToast('Thick steel chain! Get the Heavy Bolt Cutters from the Playground Shed.');
+                }
+                return;
+            }
+        }
+
+        // Fire Slingshot if held and not interacting with an object
+        if (player.heldItem && player.heldItem.id === 'slingshot') {
+            fireSlingshot();
+        }
+    }
+
+    function fireSlingshot() {
+        audio.slingshot();
+        const lookDir = new THREE.Vector3(0, 0, -1).applyEuler(new THREE.Euler(player.pitch, player.yaw, 0, 'YXZ'));
+        const toRod = new THREE.Vector3().subVectors(
+            new THREE.Vector3(rodGroup.position.x, 2.0, rodGroup.position.z),
+            camera.position
+        );
+        const dist = toRod.length();
+        toRod.normalize();
+
+        if (dist < 24 && lookDir.dot(toRod) > 0.92 && rodAI.state !== 'STUNNED') {
+            rodAI.state = 'STUNNED';
+            rodAI.stateTimer = 6.0;
+            sayEgTaunt('stunned');
+        } else {
+            showToast('Thwack! You fired a pebble from the Slingshot.');
+        }
+    }
+
+    // --- CAPTURE & VICTORY STATE HANDLERS ---
+    function handlePlayerCaptured() {
+        audio.jumpscare();
+        player.lives--;
+        document.getElementById('lives-display').textContent = '❤️'.repeat(Math.max(0, player.lives)) || '💀';
+
+        // Reset Rod back to street patrol
+        rodGroup.position.set(6, 0, -16);
+        rodAI.state = 'PATROL';
+        rodAI.wpIndex = 0;
+        rodAI.targetPos.copy(rodAI.waypoints[0]);
+
+        // Respawn player in Treehouse Lookout
+        player.pos.set(-21.5, 1.75, -18);
+        player.yaw = -Math.PI / 2;
+        player.pitch = 0;
+        player.isHiding = false;
+        player.isCrouching = false;
+        document.getElementById('chase-vignette').style.opacity = '0';
+        document.getElementById('frost-vignette').style.opacity = '0';
+
+        gameActive = false;
+        document.exitPointerLock();
+
+        if (player.lives <= 0) {
+            document.getElementById('end-title').textContent = 'FROZEN BY EGVILLIAN_YT!';
+            document.getElementById('end-title').style.color = '#ef4444';
+            document.getElementById('end-sub').textContent = 'GAME OVER';
+            document.getElementById('end-desc').textContent = 'EGvillian_yt locked you in the deep freezer alongside Charlie. Nobody escaped the neighborhood tonight...';
+            document.getElementById('end-screen').classList.remove('hidden');
+            document.getElementById('hud').style.display = 'none';
+        } else {
+            document.getElementById('capture-msg').textContent =
+                `EGvillian_yt caught you! You have ${player.lives} ${player.lives === 1 ? 'chance' : 'chances'} left. You thawed out back in the Treehouse Lookout—all unlocked doors and clues remain saved!`;
+            document.getElementById('capture-screen').classList.remove('hidden');
+            document.getElementById('hud').style.display = 'none';
+        }
+    }
+
+    function triggerVictory() {
+        audio.victory();
+        gameActive = false;
+        document.exitPointerLock();
+        document.getElementById('hud').style.display = 'none';
+        document.getElementById('end-title').textContent = 'CHARLIE IS FREE!';
+        document.getElementById('end-title').style.color = '#ff7eb6';
+        document.getElementById('end-sub').textContent = `OUTSMARTED EGVILLIAN_YT (${DIFFICULTIES[selectedDifficulty].name.toUpperCase()})`;
+        document.getElementById('end-desc').textContent =
+            'You melted the ice cage, snapped the steel chain, and pulled Charlie out of EGvillian_yt’s freezer van just in time! Together you sprint into the night toward safety.';
+        document.getElementById('end-screen').classList.remove('hidden');
+    }
+
+    function renderClueNotebook() {
+        const clues = [
+            { done: puzzleState.slingshotFound, text: 'Optional Defense: Grab the Wooden Slingshot in the Treehouse to stun EGvillian_yt.' },
+            { done: puzzleState.vanKeyFound, text: 'Step 1: Find the Ice Cream Van Key on the Creepy Diner counter.' },
+            { done: puzzleState.vanDoorsUnlocked, text: 'Step 2: Unlock the rear double doors of EGVILLIAN_YT’s Villain Van.' },
+            { done: puzzleState.blowtorchFound, text: 'Step 3: Grab the Thermal Blowtorch in the Diner back corner & melt the Ice Cage.' },
+            { done: puzzleState.padlockKeyFound, text: 'Step 4: Find the Rusty Padlock Key atop the Playground Slide platform.' },
+            { done: puzzleState.boltCuttersFound, text: 'Step 5: Unlock the Playground Tool Shed to get the Heavy Bolt Cutters.' },
+            { done: puzzleState.charlieRescued, text: 'Final Step: Cut the steel chain inside the van to rescue Charlie!' }
+        ];
+        const listEl = document.getElementById('clue-list');
+        listEl.innerHTML = clues.map(c =>
+            `<div class="clue-row ${c.done ? 'done' : ''}">${c.done ? '✅' : '⬜'} <span>${c.text}</span></div>`
+        ).join('');
+    }
+
+    // --- INPUT LISTENERS & POINTER LOCK ---
+    let isDraggingLook = false;
+    let lastMouseX = 0;
+    let lastMouseY = 0;
+
+    function enterGameplay() {
+        gameActive = true;
+        document.getElementById('title-screen').classList.add('hidden');
+        document.getElementById('pause-screen').classList.add('hidden');
+        document.getElementById('clue-screen').classList.add('hidden');
+        document.getElementById('capture-screen').classList.add('hidden');
+        document.getElementById('hud').style.display = 'block';
+    }
+
+    function lockPointer() {
+        enterGameplay();
+        try {
+            canvas.requestPointerLock = canvas.requestPointerLock || canvas.mozRequestPointerLock;
+            if (canvas.requestPointerLock) {
+                const promise = canvas.requestPointerLock();
+                if (promise && typeof promise.catch === 'function') {
+                    promise.catch(() => {});
+                }
+            }
+        } catch (err) {
+            // Pointer lock blocked by sandboxed iframe/browser; drag-to-look remains active
+        }
+    }
+
+    document.addEventListener('pointerlockchange', () => {
+        isPointerLocked = document.pointerLockElement === canvas;
+        if (isPointerLocked) {
+            enterGameplay();
+        } else if (gameActive && wasPointerLocked) {
+            gameActive = false;
+            document.getElementById('hud').style.display = 'none';
+            if (document.getElementById('clue-screen').classList.contains('hidden') &&
+                document.getElementById('capture-screen').classList.contains('hidden') &&
+                document.getElementById('end-screen').classList.contains('hidden')) {
+                document.getElementById('pause-screen').classList.remove('hidden');
+            }
+        }
+        wasPointerLocked = isPointerLocked;
+    });
+
+    let wasPointerLocked = false;
+
+    document.addEventListener('mousemove', (e) => {
+        if (!gameActive) return;
+        const sensitivity = 0.0024;
+        if (isPointerLocked) {
+            player.yaw -= e.movementX * sensitivity;
+            player.pitch = Math.max(-Math.PI / 2.2, Math.min(Math.PI / 2.2, player.pitch - e.movementY * sensitivity));
+        } else if (isDraggingLook) {
+            const dx = e.clientX - lastMouseX;
+            const dy = e.clientY - lastMouseY;
+            lastMouseX = e.clientX;
+            lastMouseY = e.clientY;
+            player.yaw -= dx * sensitivity * 1.6;
+            player.pitch = Math.max(-Math.PI / 2.2, Math.min(Math.PI / 2.2, player.pitch - dy * sensitivity * 1.6));
+        }
+    });
+
+    canvas.addEventListener('mousedown', (e) => {
+        if (!gameActive) return;
+        if (isPointerLocked && e.button === 0) {
+            triggerInteract();
+        } else if (!isPointerLocked && e.button === 0) {
+            isDraggingLook = true;
+            lastMouseX = e.clientX;
+            lastMouseY = e.clientY;
+            lockPointer();
+        }
+    });
+
+    window.addEventListener('mouseup', () => {
+        isDraggingLook = false;
+    });
+
+    window.addEventListener('keydown', (e) => {
+        keys[e.code] = true;
+        if (!gameActive) return;
+
+        if (e.code === 'Escape' && !isPointerLocked) {
+            gameActive = false;
+            document.getElementById('hud').style.display = 'none';
+            document.getElementById('pause-screen').classList.remove('hidden');
+        } else if (e.code === 'KeyC' || e.code === 'ControlLeft') {
+            player.isCrouching = !player.isCrouching;
+            document.getElementById('stance-label').textContent = player.isCrouching ? '🧎 Crouching (Stealth)' : '🧍 Standing';
+        } else if (e.code === 'KeyF') {
+            player.flashlightOn = !player.flashlightOn;
+            flashlight.visible = player.flashlightOn;
+            document.getElementById('flashlight-label').textContent = player.flashlightOn ? '🔦 Flashlight: ON' : '🔦 Flashlight: OFF';
+        } else if (e.code === 'KeyE') {
+            triggerInteract();
+        } else if (e.code === 'KeyG' || e.code === 'KeyQ') {
+            dropHeldItem();
+        } else if (e.code === 'KeyH') {
+            gameActive = false;
+            document.exitPointerLock();
+            renderClueNotebook();
+            document.getElementById('hud').style.display = 'none';
+            document.getElementById('clue-screen').classList.remove('hidden');
+        }
+    });
+
+    window.addEventListener('keyup', (e) => {
+        keys[e.code] = false;
+    });
+
+    // UI Button Bindings
+    document.querySelectorAll('.diff-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.diff-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            selectedDifficulty = btn.dataset.diff;
+        });
+    });
+
+    document.getElementById('btn-start-game').addEventListener('click', () => {
+        audio.init();
+        lockPointer();
+        showToast('Objective: Rescue Charlie from EGvillian_yt’s Villain Van!');
+    });
+
+    document.getElementById('btn-resume').addEventListener('click', () => lockPointer());
+
+    document.getElementById('btn-open-clues-pause').addEventListener('click', () => {
+        renderClueNotebook();
+        document.getElementById('pause-screen').classList.add('hidden');
+        document.getElementById('clue-screen').classList.remove('hidden');
+    });
+
+    document.getElementById('btn-close-clues').addEventListener('click', () => lockPointer());
+    document.getElementById('btn-continue-capture').addEventListener('click', () => lockPointer());
+    document.getElementById('btn-restart-title').addEventListener('click', () => location.reload());
+    document.getElementById('btn-play-again').addEventListener('click', () => location.reload());
+
+    window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    // --- INITIALIZE & MAIN ANIMATION LOOP ---
+    buildNeighborhood();
+    buildRodCharacter();
+
+    let lastTime = performance.now();
+    function animate(now) {
+        requestAnimationFrame(animate);
+        const dt = Math.min(0.05, (now - lastTime) / 1000);
+        lastTime = now;
+
+        // Bob floating pickup items gently
+        pickupItems.forEach((it, idx) => {
+            if (!it.isHeld && it.mesh.visible) {
+                it.mesh.rotation.y += dt * 1.6;
+                it.mesh.position.y = it.pos.y + Math.sin(now * 0.004 + idx) * 0.05;
+            }
+        });
+
+        if (gameActive) {
+            updatePlayer(dt);
+            updateRodAI(dt);
+            updateRaycastHover();
+        }
+
+        renderer.render(scene, camera);
+    }
+
+    window.onload = function() {
+        animate(performance.now());
+    };
+})();
+</script>
+</body>
+</html>
