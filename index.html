@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Ice Scream - Horror Game</title>
+    <title>ICE SCREAM: Horror Game</title>
     <link href="https://fonts.googleapis.com/css2?family=Creepster&family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <style>
@@ -123,7 +123,7 @@
             color: var(--ice-cyan);
         }
 
-        .EGvillian_yt-alert {
+        .rod-alert {
             font-size: 0.8rem;
             font-weight: 800;
             letter-spacing: 0.08em;
@@ -134,14 +134,14 @@
             color: #cbd5e1;
         }
 
-        .EGvillian_yt-alert.chase {
+        .rod-alert.chase {
             background: rgba(239, 68, 68, 0.3);
             color: #fca5a5;
             border: 1px solid rgba(239, 68, 68, 0.6);
             animation: pulseAlert 0.6s infinite alternate;
         }
 
-        .EGvillian_yt-alert.stunned {
+        .rod-alert.stunned {
             background: rgba(56, 189, 248, 0.25);
             color: #7dd3fc;
         }
@@ -532,11 +532,11 @@
         <div class="hud-pill">
             <div class="lives-hearts" id="lives-display" title="Chances Remaining">❤️❤️❤️</div>
             <div style="width:1px; height:18px; background:rgba(255,255,255,0.15);"></div>
-            <div class="zone-label" id="zone-label">Bryrewood Condominium</div>
+            <div class="zone-label" id="zone-label">Suburban Street</div>
         </div>
 
         <div class="hud-pill">
-            <div class="EGvillian_yt-alert" id="EGvillian_yt-status">🍦 EGvillian_yt: Patrolling</div>
+            <div class="rod-alert" id="rod-status">🎬 EGvillian_yt: Patrolling</div>
             <div class="kbd" style="cursor:pointer;" title="Press H or Tab for Clues">H: Clues</div>
         </div>
     </div>
@@ -579,22 +579,22 @@
 <div class="modal-overlay" id="title-screen">
     <div class="panel">
         <div class="horror-title">ICE SCREAM</div>
-        <div class="horror-sub">The Neighborhood Rescue</div>
+        <div class="horror-sub">vs. EGvillian_yt</div>
         <p class="story-text">
-            EGvillian_yt the Evil Ice Cream Man has frozen your best friend <b>Charlie</b> and locked him inside an ice cage in the back of his pastel-pink van. Sneak through the dusk neighborhood, hide from EGvillian_yt's gaze, and rescue Charlie before you're frozen too!
+            The evil YouTube villain <b>EGvillian_yt</b> has frozen your best friend <b>Charlie</b> and locked him inside an ice cage in the back of his custom Villain Ice Cream Van. Sneak through the dusk neighborhood, hide from EGvillian_yt's gaze, and rescue Charlie before you're frozen too!
         </p>
 
         <div class="diff-row">
             <button class="diff-btn" data-diff="ghost">
                 <span class="diff-name">👻 Ghost Mode</span>
-                <span class="diff-desc">EGvillian_yt ignores you; explore &amp; solve puzzles freely</span>
+                <span class="diff-desc">EGvillian_yt ignores you; explore &amp; solve puzzles</span>
             </button>
             <button class="diff-btn active" data-diff="normal">
-                <span class="diff-name">🍦 Normal</span>
+                <span class="diff-name">🎬 Normal</span>
                 <span class="diff-desc">Balanced stealth, patrols &amp; 3 chances</span>
             </button>
             <button class="diff-btn" data-diff="hard">
-                <span class="diff-name">❄️ Nightmare</span>
+                <span class="diff-name">🔥 Nightmare</span>
                 <span class="diff-desc">EGvillian_yt is faster, sharper hearing &amp; wider vision</span>
             </button>
         </div>
@@ -630,7 +630,7 @@
 <div class="modal-overlay hidden" id="clue-screen">
     <div class="panel" style="max-width: 560px;">
         <div class="horror-title" style="font-size: 2.5rem;">RESCUE NOTEBOOK</div>
-        <p class="story-text" style="margin-bottom: 10px;">Steps needed to free Charlie from EGvillian_yt's Ice Cream Van:</p>
+        <p class="story-text" style="margin-bottom: 10px;">Steps needed to free Charlie from Rod's Ice Cream Van:</p>
         <div class="clue-list" id="clue-list"></div>
         <button class="primary-btn" id="btn-close-clues">BACK TO GAME</button>
     </div>
@@ -638,10 +638,10 @@
 
 <!-- Capture Intermission Overlay -->
 <div class="modal-overlay hidden" id="capture-screen">
-    <div class="panel" style="max-width: 480px; border-color: rgba(56, 189, 248, 0.55);">
-        <div class="horror-title" style="color: #7dd3fc; font-size: 3rem;">FROZEN SOLID!</div>
+    <div class="panel" style="max-width: 480px; border-color: rgba(239, 68, 68, 0.65);">
+        <div class="horror-title" style="color: #ef4444; font-size: 2.8rem;">CAUGHT BY EGVILLIAN_YT!</div>
         <p class="story-text" id="capture-msg">
-            EGvillian_yt caught you! You thawed out back inside the Bryrewood Treehouse Lookout. Your puzzle progress is saved—stay quiet and keep moving!
+            EGvillian_yt caught you! You thawed out back inside the Treehouse Lookout. Your puzzle progress is saved—stay quiet and keep moving!
         </p>
         <button class="primary-btn" id="btn-continue-capture">WAKE UP IN TREEHOUSE</button>
     </div>
@@ -671,9 +671,9 @@
 
     // --- DIFFICULTY CONFIGURATIONS ---
     const DIFFICULTIES = {
-        ghost:  { name: 'Ghost',     EGvillian_ytWalk: 2.4, EGvillian_ytChase: 0.0, visionDist: 0,  visionAngle: 0,    hearingMult: 0,   canCatch: false },
-        normal: { name: 'Normal',    EGvillian_ytWalk: 3.1, EGvillian_ytChase: 5.5, visionDist: 22, visionAngle: 0.72, hearingMult: 1.0, canCatch: true  },
-        hard:   { name: 'Nightmare', EGvillian_ytWalk: 3.8, EGvillian_ytChase: 6.4, visionDist: 28, visionAngle: 0.88, hearingMult: 1.4, canCatch: true  }
+        ghost:  { name: 'Ghost',     rodWalk: 2.4, rodChase: 0.0, visionDist: 0,  visionAngle: 0,    hearingMult: 0,   canCatch: false },
+        normal: { name: 'Normal',    rodWalk: 3.1, rodChase: 5.5, visionDist: 22, visionAngle: 0.72, hearingMult: 1.0, canCatch: true  },
+        hard:   { name: 'Nightmare', rodWalk: 3.8, rodChase: 6.4, visionDist: 28, visionAngle: 0.88, hearingMult: 1.4, canCatch: true  }
     };
 
     let selectedDifficulty = 'normal';
@@ -730,19 +730,19 @@
             osc.stop(now + duration);
         }
 
-        updateSpatialJingle(dt, distToEGvillian_yt, EGvillian_ytState) {
-            if (!this.ctx || EGvillian_ytState === 'STUNNED') return;
+        updateSpatialJingle(dt, distToRod, rodState) {
+            if (!this.ctx || rodState === 'STUNNED') return;
             const maxHearDist = 42;
-            if (distToEGvillian_yt > maxHearDist) return;
+            if (distToRod > maxHearDist) return;
 
-            const tempo = EGvillian_ytState === 'CHASE' ? 0.19 : 0.34;
+            const tempo = rodState === 'CHASE' ? 0.19 : 0.34;
             this.jingleTimer -= dt;
             if (this.jingleTimer <= 0) {
                 this.jingleTimer = tempo;
                 const freq = this.melody[this.jingleStep % this.melody.length];
                 this.jingleStep++;
                 if (freq > 0) {
-                    const atten = Math.pow(1 - distToEGvillian_yt / maxHearDist, 1.6);
+                    const atten = Math.pow(1 - distToRod / maxHearDist, 1.6);
                     // Warped music-box detune for eerie ice cream truck vibe
                     const wobble = Math.sin(this.jingleStep * 0.7) * 18;
                     this.playNote(freq, tempo * 1.4, 'triangle', 0.11 * atten, wobble);
@@ -874,319 +874,126 @@
                 g.fillRect(Math.random() * 256, Math.random() * 256, 45, 2);
             }
         } else if (type === 'van_stripes') {
-            g.fillStyle = '#fff5f7';
+            g.fillStyle = '#141722';
             g.fillRect(0, 0, 256, 256);
-            g.fillStyle = '#ff85b3';
+            g.fillStyle = '#ff7eb6';
             for (let x = 0; x < 256; x += 32) {
-                g.fillRect(x, 128, 16, 128);
+                g.fillRect(x, 134, 16, 122);
             }
-            g.fillStyle = '#38bdf8';
-            g.fillRect(0, 120, 256, 10);
-        } else if (type === 'ice') {
-            const grad = g.createLinearGradient(0, 0, 256, 256);
-            grad.addColorStop(0, '#bae6fd');
-            grad.addColorStop(0.5, '#38bdf8');
-            grad.addColorStop(1, '#e0f2fe');
-            g.fillStyle = grad;
+            g.fillStyle = '#dc2626';
+            g.fillRect(0, 118, 256, 16);
+            // Subtle YT villain emblem stripe
+            g.fillStyle = '#ef4444';
+            g.fillRect(92, 44, 72, 46);
+            g.fillStyle = '#ffffff';
+            g.beginPath();
+            g.moveTo(120, 56);
+            g.lineTo(120, 78);
+            g.lineTo(140, 67);
+            g.closePath();
+            g.fill();
+        } else if (type === 'eg_mask') {
+            // Sleek black & crimson villain mask with sinister grin
+            g.fillStyle = '#0c0e14';
             g.fillRect(0, 0, 256, 256);
-            g.strokeStyle = 'rgba(255,255,255,0.65)';
-            g.lineWidth = 3;
-            for (let i = 0; i < 14; i++) {
-                g.beginPath();
-                g.moveTo(Math.random() * 256, Math.random() * 256);
-                g.lineTo(Math.random() * 256, Math.random() * 256);
-                g.stroke();
+            // Crimson hood trim & villain brow markings
+            g.fillStyle = '#b91c1c';
+            g.fillRect(0, 0, 256, 48);
+            g.beginPath();
+            g.moveTo(64, 76);
+            g.lineTo(118, 96);
+            g.lineTo(114, 108);
+            g.lineTo(58, 90);
+            g.closePath();
+            g.fill();
+            g.beginPath();
+            g.moveTo(192, 76);
+            g.lineTo(138, 96);
+            g.lineTo(142, 108);
+            g.lineTo(198, 90);
+            g.closePath();
+            g.fill();
+            // Sinister crimson-white grin across lower mask
+            g.strokeStyle = '#ef4444';
+            g.lineWidth = 7;
+            g.beginPath();
+            g.arc(128, 148, 46, 0.15 * Math.PI, 0.85 * Math.PI);
+            g.stroke();
+            g.fillStyle = '#f8fafc';
+            for (let tx = 96; tx <= 152; tx += 14) {
+                g.fillRect(tx, 174, 8, 13);
             }
-        }
-
-        const tex = new THREE.CanvasTexture(c);
-        tex.wrapS = THREE.RepeatWrapping;
-        tex.wrapT = THREE.RepeatWrapping;
-        return tex;
-    }
-
-    // --- THREE.JS SCENE & RENDERER SETUP ---
-    const canvas = document.getElementById('gameCanvas');
-    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.05;
-
-    const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x0b101d);
-    scene.fog = new THREE.FogExp2(0x0b101d, 0.022);
-
-    const camera = new THREE.PerspectiveCamera(72, window.innerWidth / window.innerHeight, 0.15, 130);
-    scene.add(camera);
-
-    window.addEventListener('resize', () => {
-        camera.aspect = window.innerWidth / window.innerHeight;
-        camera.updateProjectionMatrix();
-        renderer.setSize(window.innerWidth, window.innerHeight);
-    });
-
-    // --- LIGHTING (MOONLIGHT, STREETLAMPS, PLAYER FLASHLIGHT) ---
-    const hemiLight = new THREE.HemisphereLight(0x3b4d7a, 0x161922, 0.65);
-    scene.add(hemiLight);
-
-    const moonLight = new THREE.DirectionalLight(0x8ab4f8, 0.75);
-    moonLight.position.set(28, 46, -24);
-    moonLight.castShadow = true;
-    moonLight.shadow.mapSize.width = 1024;
-    moonLight.shadow.mapSize.height = 1024;
-    moonLight.shadow.camera.near = 5;
-    moonLight.shadow.camera.far = 110;
-    const d = 48;
-    moonLight.shadow.camera.left = -d;
-    moonLight.shadow.camera.right = d;
-    moonLight.shadow.camera.top = d;
-    moonLight.shadow.camera.bottom = -d;
-    scene.add(moonLight);
-
-    // Player Flashlight attached to camera
-    const flashlight = new THREE.SpotLight(0xfff7ed, 2.4, 34, Math.PI / 5.2, 0.42, 1.1);
-    flashlight.position.set(0.18, -0.15, 0);
-    flashlight.target.position.set(0, -0.2, -10);
-    camera.add(flashlight);
-    camera.add(flashlight.target);
-
-    // --- WORLD COLLIDERS, INTERACTABLES & PUZZLE STATE ---
-    const colliders = [];     // { minX, maxX, minZ, maxZ, minY, maxY, tag }
-    const interactables = []; // { mesh, type, id, label, action, active }
-    const pickupItems = [];   // { mesh, id, name, icon, hint, pos, collected }
-    const flickeringLamps = [];
-
-    const puzzleState = {
-        slingshotFound: false,
-        vanKeyFound: false,
-        vanDoorsUnlocked: false,
-        padlockKeyFound: false,
-        shedUnlocked: false,
-        blowtorchFound: false,
-        iceMelted: false,
-        boltCuttersFound: false,
-        chainCut: false,
-        charlieRescued: false
-    };
-
-    // Textures
-    const texAsphalt = createProceduralTexture('asphalt');
-    texAsphalt.repeat.set(2, 14);
-    const texGrass = createProceduralTexture('grass');
-    texGrass.repeat.set(18, 18);
-    const texBrick = createProceduralTexture('brick');
-    texBrick.repeat.set(3, 2);
-    const texWood = createProceduralTexture('wood');
-    texWood.repeat.set(2, 2);
+        } else if (type === 'eg_coat') {
+            // Dark charcoal trench-coat with crimson stripes and YouTube-style play button chest emblem
+            g.fillStyle = '#11131a';
+            g.fillRect(0, 0, 256, 256);
+            g.fillStyle = '#991b1b';
+            g.fillRect(0, 0, 24, 256);
+            g.fillRect(232, 0, 24, 256);
+            // Red YouTube villain badge centered on chest front (+Z UV center)
+            g.fillStyle = '#dc2626';
+            g.beginPath();
+            g.roundRect(88, 72, 80, 54, 12);
+            g.fill();
+            g.fillStyle = '#ffffff';
+            g.beginPath();
+            g.moveTo(119, 86);
+            g.lineTo(119, 112);
+            g.lineTo(143, 99);
+            g.closePath();
+            g.fill();
+        } else if (type === 'ice') {
+// ... existing code ... -->
     const texVan = createProceduralTexture('van_stripes');
+    const texEgMask = createProceduralTexture('eg_mask');
+    const texEgCoat = createProceduralTexture('eg_coat');
     const texIce = createProceduralTexture('ice');
 
-    // Helper: Add Box with optional AABB collision
-    function createBox(w, h, d, x, y, z, mat, collide = true, tag = 'wall') {
-        const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
-        mesh.position.set(x, y, z);
-        mesh.castShadow = true;
-        mesh.receiveShadow = true;
-        scene.add(mesh);
+    // Helper: Create crisp 3D Canvas Sprite for Nametags & Signs
+    function createTextSprite(text, bgColor, borderColor, textColor, width = 512, height = 128) {
+        const c = document.createElement('canvas');
+        c.width = width;
+        c.height = height;
+        const g = c.getContext('2d');
 
-        if (collide) {
-            const box = {
-                minX: x - w / 2,
-                maxX: x + w / 2,
-                minY: y - h / 2,
-                maxY: y + h / 2,
-                minZ: z - d / 2,
-                maxZ: z + d / 2,
-                tag,
-                mesh
-            };
-            colliders.push(box);
-            mesh.userData.collider = box;
-        }
-        return mesh;
+        g.fillStyle = bgColor;
+        g.beginPath();
+        g.roundRect(8, 8, width - 16, height - 16, 24);
+        g.fill();
+
+        g.strokeStyle = borderColor;
+        g.lineWidth = 6;
+        g.stroke();
+
+        // Red YT Villain Badge on left
+        g.fillStyle = '#dc2626';
+        g.beginPath();
+        g.roundRect(28, height / 2 - 24, 62, 48, 12);
+        g.fill();
+        g.fillStyle = '#ffffff';
+        g.beginPath();
+        g.moveTo(52, height / 2 - 12);
+        g.lineTo(52, height / 2 + 12);
+        g.lineTo(72, height / 2);
+        g.closePath();
+        g.fill();
+
+        g.fillStyle = textColor;
+        g.font = '800 44px Inter, sans-serif';
+        g.textAlign = 'left';
+        g.textBaseline = 'middle';
+        g.fillText(text, 108, height / 2 + 2);
+
+        const tex = new THREE.CanvasTexture(c);
+        const mat = new THREE.SpriteMaterial({ map: tex, transparent: true });
+        return new THREE.Sprite(mat);
     }
-
-    function createStreetLamp(x, z) {
-        const poleMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.5, metalness: 0.7 });
-        createBox(0.24, 5.2, 0.24, x, 2.6, z, poleMat, true, 'pole');
-
-        const bulb = new THREE.Mesh(
-            new THREE.SphereGeometry(0.32, 10, 10),
-            new THREE.MeshBasicMaterial({ color: 0xfef08a })
-        );
-        bulb.position.set(x, 5.3, z);
-        scene.add(bulb);
-
-        const light = new THREE.PointLight(0xfde047, 1.35, 19, 1.6);
-        light.position.set(x, 5.0, z);
-        scene.add(light);
-        flickeringLamps.push({ light, baseIntensity: 1.35, phase: Math.random() * 10 });
-    }
-
-    // --- BUILD THE 4-ZONE NEIGHBORHOOD ---
-    let vanLeftDoor, vanRightDoor, iceBlockMesh, chainMesh, shedDoorMesh, charlieGroup;
-
-    function buildNeighborhood() {
-        // 1. Ground: Grass & Central Suburban Road
-        const grassGround = new THREE.Mesh(
-            new THREE.PlaneGeometry(110, 110),
-            new THREE.MeshStandardMaterial({ map: texGrass, roughness: 0.92 })
-        );
-        grassGround.rotation.x = -Math.PI / 2;
-        grassGround.receiveShadow = true;
-        scene.add(grassGround);
-
-        const road = new THREE.Mesh(
-            new THREE.PlaneGeometry(12, 96),
-            new THREE.MeshStandardMaterial({ map: texAsphalt, roughness: 0.85 })
-        );
-        road.rotation.x = -Math.PI / 2;
-        road.position.y = 0.02;
-        road.receiveShadow = true;
-        scene.add(road);
-
-        // Perimeter Fence
-        const fenceMat = new THREE.MeshStandardMaterial({ map: texWood, roughness: 0.85 });
-        createBox(92, 3.2, 0.6, 0, 1.6, -45, fenceMat);
-        createBox(92, 3.2, 0.6, 0, 1.6, 45, fenceMat);
-        createBox(0.6, 3.2, 92, -45, 1.6, 0, fenceMat);
-        createBox(0.6, 3.2, 92, 45, 1.6, 0, fenceMat);
-
-        // Streetlamps along curb
-        createStreetLamp(-6.8, -26);
-        createStreetLamp(6.8, -8);
-        createStreetLamp(-6.8, 12);
-        createStreetLamp(6.8, 28);
-
-        // 2. ZONE A: TREEHOUSE LOOKOUT (Player Spawn - North-West Yard: x=-22, z=-22)
-        const woodMat = new THREE.MeshStandardMaterial({ map: texWood, roughness: 0.8 });
-        // Treehouse platform raised slightly with wide ramp stairs
-        createBox(9, 0.4, 9, -22, 1.2, -22, woodMat);
-        // Wooden walls with open doorway facing road
-        createBox(9, 3.2, 0.4, -22, 3.0, -26.3, woodMat);
-        createBox(0.4, 3.2, 9, -26.3, 3.0, -22, woodMat);
-        createBox(0.4, 3.2, 9, -17.7, 3.0, -22, woodMat);
-        createBox(3.0, 3.2, 0.4, -25.0, 3.0, -17.7, woodMat);
-        createBox(3.0, 3.2, 0.4, -19.0, 3.0, -17.7, woodMat);
-        createBox(9.6, 0.4, 9.6, -22, 4.7, -22, woodMat); // Roof
-        // Ramp down to grass
-        const ramp = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.3, 4.2), woodMat);
-        ramp.position.set(-22, 0.6, -15.8);
-        ramp.rotation.x = 0.29;
-        ramp.receiveShadow = true;
-        scene.add(ramp);
-
-        // Wardrobe Hiding Spot inside Treehouse
-        createHidingSpot(-24.8, 1.4, -24.5, 'Treehouse Wardrobe', 0x5c3a21);
-
-        // 3. ZONE B: CREEPY SUBURBAN DINER / CAFETERIA (East Side: x=22, z=-16)
-        const brickMat = new THREE.MeshStandardMaterial({ map: texBrick, roughness: 0.82 });
-        createBox(14, 4.5, 0.5, 22, 2.25, -24, brickMat); // Back wall
-        createBox(14, 4.5, 0.5, 22, 2.25, -8, brickMat);  // Front wall
-        createBox(0.5, 4.5, 16, 29, 2.25, -16, brickMat); // East wall
-        // West wall with wide entrance doorway
-        createBox(0.5, 4.5, 5.5, 15, 2.25, -21.25, brickMat);
-        createBox(0.5, 4.5, 5.5, 15, 2.25, -10.75, brickMat);
-        createBox(0.5, 1.5, 5.0, 15, 3.75, -16, brickMat);
-        createBox(15, 0.4, 17, 22, 4.6, -16, brickMat); // Diner roof
-
-        // Neon Diner Sign
-        const neonSign = new THREE.Mesh(
-            new THREE.BoxGeometry(0.3, 1.1, 4.6),
-            new THREE.MeshBasicMaterial({ color: 0xff6b9d })
-        );
-        neonSign.position.set(14.6, 3.8, -16);
-        scene.add(neonSign);
-        const dinerLight = new THREE.PointLight(0xff85b3, 1.2, 16);
-        dinerLight.position.set(22, 3.8, -16);
-        scene.add(dinerLight);
-
-        // Diner Counter & Freezer Hiding Spot
-        const counterMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.4 });
-        createBox(1.4, 1.1, 8.0, 24.5, 0.55, -16, counterMat);
-        createHidingSpot(27.5, 0, -21.5, 'Diner Walk-In Locker', 0x475569);
-
-        // 4. ZONE C: PLAYGROUND & LOCKED SHED (South-West: x=-22, z=18)
-        // Sandbox & Slide
-        createBox(8, 0.35, 8, -22, 0.18, 14, new THREE.MeshStandardMaterial({ color: 0xd97706 }));
-        // Elevated Slide Platform (can crouch underneath!)
-        createBox(3.4, 0.3, 3.4, -22, 1.85, 14, new THREE.MeshStandardMaterial({ color: 0xef4444 }));
-        createBox(0.3, 1.85, 0.3, -23.5, 0.92, 12.5, woodMat);
-        createBox(0.3, 1.85, 0.3, -20.5, 0.92, 12.5, woodMat);
-        createBox(0.3, 1.85, 0.3, -23.5, 0.92, 15.5, woodMat);
-        createBox(0.3, 1.85, 0.3, -20.5, 0.92, 15.5, woodMat);
-
-        // Playground Tool Shed (Contains Bolt Cutters, locked by Rusty Padlock)
-        createBox(6, 3.6, 0.4, -22, 1.8, 28, brickMat);
-        createBox(0.4, 3.6, 6, -25, 1.8, 25, brickMat);
-        createBox(0.4, 3.6, 6, -19, 1.8, 25, brickMat);
-        createBox(6.4, 0.4, 6.4, -22, 3.7, 25, woodMat);
-        // Shed Door (front at z=22)
-        createBox(1.8, 3.6, 0.4, -24.1, 1.8, 22, brickMat);
-        createBox(1.8, 3.6, 0.4, -19.9, 1.8, 22, brickMat);
-        shedDoorMesh = createBox(2.4, 3.2, 0.25, -22, 1.6, 22, new THREE.MeshStandardMaterial({ color: 0x7c2d12 }), true, 'shed_door');
-        registerInteractable(shedDoorMesh, 'shed_door', 'Locked Tool Shed [Requires Rusty Padlock Key]');
-
-        // Dumpster Hiding Spot near Playground
-        createHidingSpot(-13.5, 0, 23, 'Alley Dumpster', 0x15803d);
-
-        // 5. ZONE D: EGvillian_yt'S PARKED ICE CREAM VAN & CHARLIE'S CAGE (Center-South Curb: x=2.6, z=10)
-        buildIceCreamVan(2.6, 10);
-
-        // 6. PLACE KEY PUZZLE ITEMS ACROSS THE NEIGHBORHOOD
-        spawnPickupItem(
-            'slingshot',
-            'Wooden Slingshot',
-            '🏹',
-            'Click/E to shoot & stun EGvillian_yt for 6s!',
-            new THREE.Vector3(-21.5, 1.9, -23.5), // Inside Treehouse
-            0xd97706
-        );
-
-        spawnPickupItem(
-            'van_key',
-            'EGvillian_yt's Van Key',
-            '🔑',
-            'Unlocks EGvillian_yt’s rear freezer van doors',
-            new THREE.Vector3(24.5, 1.45, -14.5), // On Diner Counter
-            0xfacc15
-        );
-
-        spawnPickupItem(
-            'padlock_key',
-            'Rusty Padlock Key',
-            '🗝️',
-            'Unlocks the Strawbridge Playground Tool Shed',
-            new THREE.Vector3(-22.0, 2.35, 14.0), // Top of Playground Slide Platform
-            0xf97316
-        );
-
-        spawnPickupItem(
-            'blowtorch',
-            'Thermal Blowtorch',
-            '🔥',
-            'Melts thick ice locks',
-            new THREE.Vector3(27.2, 0.85, -11.5), // Back corner of Diner
-            0xef4444
-        );
-
-        spawnPickupItem(
-            'bolt_cutters',
-            'Heavy Bolt Cutters',
-            '✂️',
-            'Snaps heavy steel chains',
-            new THREE.Vector3(-22.0, 0.85, 26.2), // Inside Locked Playground Shed
-            0x38bdf8
-        );
-    }
-
+// ... existing code ... -->
     function buildIceCreamVan(vx, vz) {
-        const vanBodyMat = new THREE.MeshStandardMaterial({ map: texVan, roughness: 0.45 });
-        const roofMat = new THREE.MeshStandardMaterial({ color: 0xfff1f2, roughness: 0.5 });
-        const glassMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.15, metalness: 0.8 });
+        const vanBodyMat = new THREE.MeshStandardMaterial({ map: texVan, roughness: 0.42 });
+        const roofMat = new THREE.MeshStandardMaterial({ color: 0x181b24, roughness: 0.5 });
+        const crimsonTrimMat = new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.35 });
+        const glassMat = new THREE.MeshStandardMaterial({ color: 0x090d16, roughness: 0.15, metalness: 0.85 });
 
         // Van Chassis / Floor
         createBox(3.6, 0.35, 7.6, vx, 0.65, vz, roofMat);
@@ -1196,13 +1003,13 @@
         createBox(0.22, 2.4, 7.6, vx - 1.75, 1.85, vz, vanBodyMat);
         createBox(0.22, 2.4, 7.6, vx + 1.75, 1.85, vz, vanBodyMat);
         // Front Cab Nose & Windshield (facing North -Z)
-        createBox(3.6, 1.4, 1.4, vx, 1.2, vz - 3.3, vanBodyMat);
+        createBox(3.6, 1.4, 1.4, vx, 1.2, vz - 3.3, crimsonTrimMat);
         createBox(3.2, 1.1, 0.2, vx, 2.3, vz - 3.6, glassMat);
 
-        // Giant Decorative Ice Cream Cone on Van Roof
+        // Giant Villain Ice Cream Cone & EGVILLIAN_YT Roof Sign
         const cone = new THREE.Mesh(
             new THREE.ConeGeometry(0.55, 1.4, 12),
-            new THREE.MeshStandardMaterial({ color: 0xd97706 })
+            new THREE.MeshStandardMaterial({ color: 0x1e293b })
         );
         cone.rotation.x = Math.PI;
         cone.position.set(vx, 4.0, vz - 0.8);
@@ -1210,966 +1017,29 @@
 
         const scoop = new THREE.Mesh(
             new THREE.SphereGeometry(0.65, 14, 14),
-            new THREE.MeshStandardMaterial({ color: 0xff7eb6, emissive: 0x831843, emissiveIntensity: 0.35 })
+            new THREE.MeshStandardMaterial({ color: 0xdc2626, emissive: 0x991b1b, emissiveIntensity: 0.5 })
         );
         scoop.position.set(vx, 4.75, vz - 0.8);
         scene.add(scoop);
 
-        // Van Headlights
-        const headLight = new THREE.PointLight(0xfef08a, 1.4, 16);
+        const vanRoofSign = createTextSprite(
+            'EGVILLIAN_YT',
+            'rgba(10, 12, 18, 0.94)',
+            '#ef4444',
+            '#ffffff',
+            560,
+            120
+        );
+        vanRoofSign.position.set(vx, 5.75, vz - 0.8);
+        vanRoofSign.scale.set(3.4, 0.75, 1);
+        scene.add(vanRoofSign);
+
+        // Glowing Crimson Villain Headlights
+        const headLight = new THREE.PointLight(0xef4444, 1.8, 18);
         headLight.position.set(vx, 1.3, vz - 4.4);
         scene.add(headLight);
 
         // Rear Double Freezer Doors (at vz + 3.8, locked by Van Key!)
-        const doorMat = new THREE.MeshStandardMaterial({ color: 0xff85b3, roughness: 0.4 });
+        const doorMat = new THREE.MeshStandardMaterial({ color: 0x991b1b, roughness: 0.4 });
         vanLeftDoor = createBox(1.65, 2.2, 0.2, vx - 0.85, 1.85, vz + 3.75, doorMat, true, 'van_door');
-        vanRightDoor = createBox(1.65, 2.2, 0.2, vx + 0.85, 1.85, vz + 3.75, doorMat, true, 'van_door');
-        registerInteractable(vanLeftDoor, 'van_door', 'Van Freezer Doors [Requires Ice Cream Van Key]');
-        registerInteractable(vanRightDoor, 'van_door', 'Van Freezer Doors [Requires Ice Cream Van Key]');
-
-        // CHARLIE INSIDE THE ICE CAGE (at vz + 0.8)
-        charlieGroup = new THREE.Group();
-        charlieGroup.position.set(vx, 0.85, vz + 0.6);
-
-        // Charlie Character Model (Kid in blue hoodie)
-        const torso = new THREE.Mesh(
-            new THREE.CylinderGeometry(0.28, 0.32, 0.85, 10),
-            new THREE.MeshStandardMaterial({ color: 0x3b82f6 })
-        );
-        torso.position.y = 0.65;
-        charlieGroup.add(torso);
-
-        const head = new THREE.Mesh(
-            new THREE.SphereGeometry(0.26, 12, 12),
-            new THREE.MeshStandardMaterial({ color: 0xfed7aa })
-        );
-        head.position.y = 1.28;
-        charlieGroup.add(head);
-
-        // Steel Cage Bars around Charlie
-        const barMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.85, roughness: 0.25 });
-        for (let bx = -0.7; bx <= 0.7; bx += 0.35) {
-            const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 1.8, 8), barMat);
-            bar.position.set(bx, 0.9, 0.7);
-            charlieGroup.add(bar);
-        }
-        scene.add(charlieGroup);
-
-        // Layer 1 Lock on Cage: Thick Ice Block (requires Blowtorch)
-        iceBlockMesh = createBox(
-            1.5, 1.6, 0.35,
-            vx, 1.7, vz + 1.45,
-            new THREE.MeshStandardMaterial({ map: texIce, transparent: true, opacity: 0.86, roughness: 0.15 }),
-            true,
-            'cage_ice'
-        );
-        registerInteractable(iceBlockMesh, 'cage_ice', 'Frozen Cage Lock [Requires Thermal Blowtorch]');
-
-        // Layer 2 Lock on Cage: Heavy Steel Chain (requires Bolt Cutters)
-        chainMesh = createBox(
-            1.4, 0.25, 0.25,
-            vx, 1.65, vz + 1.38,
-            new THREE.MeshStandardMaterial({ color: 0x475569, metalness: 0.9, roughness: 0.3 }),
-            true,
-            'cage_chain'
-        );
-        registerInteractable(chainMesh, 'cage_chain', 'Heavy Steel Chain [Requires Bolt Cutters]');
-    }
-
-    function createHidingSpot(x, baseY, z, label, colorHex) {
-        const mat = new THREE.MeshStandardMaterial({ color: colorHex, roughness: 0.75 });
-        const box = createBox(1.8, 2.5, 1.6, x, baseY + 1.25, z, mat, true, 'hiding');
-        box.userData.hidePos = new THREE.Vector3(x, baseY + 1.35, z);
-        box.userData.exitPos = new THREE.Vector3(x, baseY + 1.65, z + 1.55);
-        registerInteractable(box, 'hiding', `Hide inside ${label}`);
-    }
-
-    function registerInteractable(mesh, type, label) {
-        interactables.push({ mesh, type, label, active: true });
-    }
-
-    function spawnPickupItem(id, name, icon, hint, pos, colorHex) {
-        const geo = id === 'slingshot' ? new THREE.TorusGeometry(0.22, 0.05, 8, 16, Math.PI)
-                  : id === 'blowtorch' ? new THREE.CylinderGeometry(0.11, 0.14, 0.48, 10)
-                  : new THREE.BoxGeometry(0.36, 0.16, 0.24);
-        const mat = new THREE.MeshStandardMaterial({
-            color: colorHex,
-            emissive: colorHex,
-            emissiveIntensity: 0.35,
-            roughness: 0.3
-        });
-        const mesh = new THREE.Mesh(geo, mat);
-        mesh.position.copy(pos);
-        mesh.castShadow = true;
-        scene.add(mesh);
-
-        const item = { id, name, icon, hint, mesh, basePos: pos.clone(), collected: false };
-        pickupItems.push(item);
-        registerInteractable(mesh, 'pickup', `Pick up ${name}`);
-    }
-
-    // --- EGvillian_yt THE EVIL ICE CREAM MAN (3D PROCEDURAL CHARACTER + AI) ---
-    const EGvillian_ytGroup = new THREE.Group();
-    let EGvillian_ytHeadGroup, EGvillian_ytLeftLeg, EGvillian_ytRightLeg, EGvillian_ytLeftArm, EGvillian_ytRightArm;
-
-    function buildEGvillian_ytCharacter() {
-        const suitMat = new THREE.MeshStandardMaterial({ color: 0xfefce8, roughness: 0.55 });
-        const pinkTrimMat = new THREE.MeshStandardMaterial({ color: 0xff7eb6, roughness: 0.4 });
-        const maskMat = new THREE.MeshStandardMaterial({ color: 0xffe4e6, roughness: 0.3 });
-
-        // Legs
-        EGvillian_ytLeftLeg = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.12, 1.05, 10), suitMat);
-        EGvillian_ytLeftLeg.position.set(-0.22, 0.52, 0);
-        EGvillian_ytGroup.add(EGvillian_ytLeftLeg);
-
-        EGvillian_ytRightLeg = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.12, 1.05, 10), suitMat);
-        EGvillian_ytRightLeg.position.set(0.22, 0.52, 0);
-        EGvillian_ytGroup.add(EGvillian_ytRightLeg);
-
-        // Tall Unsettling Torso
-        const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.32, 1.25, 12), suitMat);
-        torso.position.y = 1.65;
-        torso.castShadow = true;
-        EGvillian_ytGroup.add(torso);
-
-        // Pink Bowtie
-        const bowtie = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.14, 0.12), pinkTrimMat);
-        bowtie.position.set(0, 2.18, 0.33);
-        EGvillian_ytGroup.add(bowtie);
-
-        // Arms
-        EGvillian_ytLeftArm = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.1, 1.05, 10), suitMat);
-        EGvillian_ytLeftArm.position.set(-0.48, 1.65, 0);
-        EGvillian_ytGroup.add(EGvillian_ytLeftArm);
-
-        EGvillian_ytRightArm = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.1, 1.05, 10), suitMat);
-        EGvillian_ytRightArm.position.set(0.48, 1.65, 0);
-        EGvillian_ytGroup.add(EGvillian_ytRightArm);
-
-        // Eerie Frozen Mask Head
-        EGvillian_ytHeadGroup = new THREE.Group();
-        EGvillian_ytHeadGroup.position.set(0, 2.6, 0);
-
-        const headMesh = new THREE.Mesh(new THREE.SphereGeometry(0.34, 16, 16), maskMat);
-        headMesh.scale.set(0.92, 1.15, 0.95);
-        EGvillian_ytHeadGroup.add(headMesh);
-
-        // Rosy Mask Cheeks
-        const cheekGeo = new THREE.SphereGeometry(0.08, 10, 10);
-        const cheekL = new THREE.Mesh(cheekGeo, pinkTrimMat);
-        cheekL.position.set(-0.18, -0.04, 0.28);
-        const cheekR = new THREE.Mesh(cheekGeo, pinkTrimMat);
-        cheekR.position.set(0.18, -0.04, 0.28);
-        EGvillian_ytHeadGroup.add(cheekL, cheekR);
-
-        // Cold Glowing Eyes
-        const eyeMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8 });
-        const eyeL = new THREE.Mesh(new THREE.SphereGeometry(0.055, 8, 8), eyeMat);
-        eyeL.position.set(-0.12, 0.08, 0.31);
-        const eyeR = new THREE.Mesh(new THREE.SphereGeometry(0.055, 8, 8), eyeMat);
-        eyeR.position.set(0.12, 0.08, 0.31);
-        EGvillian_ytHeadGroup.add(eyeL, eyeR);
-
-        // Soda-Jerk Ice Cream Hat
-        const hat = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.28, 0.22, 12), pinkTrimMat);
-        hat.position.set(0.05, 0.38, 0);
-        hat.rotation.z = -0.15;
-        EGvillian_ytHeadGroup.add(hat);
-
-        EGvillian_ytGroup.add(EGvillian_ytHeadGroup);
-        EGvillian_ytGroup.position.set(6, 0, -4);
-        scene.add(EGvillian_ytGroup);
-    }
-
-    const EGvillian_ytAI = {
-        state: 'PATROL', // 'PATROL', 'INVESTIGATE', 'CHASE', 'STUNNED'
-        waypoints: [
-            new THREE.Vector3(6, 0, -4),
-            new THREE.Vector3(12, 0, -16),
-            new THREE.Vector3(20, 0, -16),
-            new THREE.Vector3(8, 0, 14),
-            new THREE.Vector3(-12, 0, 14),
-            new THREE.Vector3(-14, 0, -10),
-            new THREE.Vector3(-4, 0, -24)
-        ],
-        wpIndex: 0,
-        targetPos: new THREE.Vector3(12, 0, -16),
-        stateTimer: 0,
-        walkAnim: 0,
-        stepSoundTimer: 0
-    };
-
-    function alertEGvillian_ytToNoise(noisePos, radius) {
-        const diff = DIFFICULTIES[selectedDifficulty];
-        if (diff.hearingMult <= 0) return;
-        const dist = EGvillian_ytGroup.position.distanceTo(noisePos);
-        if (dist <= radius * diff.hearingMult && EGvillian_ytAI.state !== 'CHASE' && EGvillian_ytAI.state !== 'STUNNED') {
-            EGvillian_ytAI.state = 'INVESTIGATE';
-            EGvillian_ytAI.targetPos.copy(noisePos);
-            EGvillian_ytAI.targetPos.y = 0;
-            EGvillian_ytAI.stateTimer = 5.5;
-            showToast('⚠️ EGvillian_yt heard a sound and is coming to check!');
-        }
-    }
-
-    function updateEGvillian_ytAI(dt) {
-        const diff = DIFFICULTIES[selectedDifficulty];
-        const EGvillian_ytPos = EGvillian_ytGroup.position;
-        const playerGround = new THREE.Vector3(player.pos.x, 0, player.pos.z);
-        const distToPlayer = EGvillian_ytPos.distanceTo(playerGround);
-
-        // Spatial Jingle & Heartbeat
-        audio.updateSpatialJingle(dt, distToPlayer, EGvillian_ytAI.state);
-        const dangerIntensity = EGvillian_ytAI.state === 'CHASE' ? 1.0 : Math.max(0, 1 - distToPlayer / 20);
-        audio.updateHeartbeat(dt, dangerIntensity);
-
-        // Screen Vignettes
-        document.getElementById('chase-vignette').style.opacity = EGvillian_ytAI.state === 'CHASE' ? '0.85' : '0';
-        document.getElementById('frost-vignette').style.opacity =
-            (!player.isHiding && distToPlayer < 12 && EGvillian_ytAI.state !== 'STUNNED')
-                ? ((12 - distToPlayer) / 12 * 0.7).toFixed(2)
-                : '0';
-
-        // Update HUD status pill
-        const statusEl = document.getElementById('EGvillian_yt-status');
-        if (EGvillian_ytAI.state === 'CHASE') {
-            statusEl.textContent = '🚨 EGvillian_yt SEES YOU!';
-            statusEl.className = 'EGvillian_yt-alert chase';
-        } else if (EGvillian_ytAI.state === 'STUNNED') {
-            statusEl.textContent = `💫 EGvillian_yt Stunned (${Math.ceil(EGvillian_ytAI.stateTimer)}s)`;
-            statusEl.className = 'EGvillian_yt-alert stunned';
-        } else if (EGvillian_ytAI.state === 'INVESTIGATE') {
-            statusEl.textContent = '👂 EGvillian_yt Investigating...';
-            statusEl.className = 'EGvillian_yt-alert';
-        } else {
-            statusEl.textContent = '🍦 EGvillian_yt: Patrolling';
-            statusEl.className = 'EGvillian_yt-alert';
-        }
-
-        // Handle Stunned State
-        if (EGvillian_ytAI.state === 'STUNNED') {
-            EGvillian_ytAI.stateTimer -= dt;
-            EGvillian_ytHeadGroup.rotation.z = Math.sin(performance.now() * 0.02) * 0.35;
-            if (EGvillian_ytAI.stateTimer <= 0) {
-                EGvillian_ytHeadGroup.rotation.z = 0;
-                EGvillian_ytAI.state = 'PATROL';
-                EGvillian_ytAI.targetPos.copy(EGvillian_ytAI.waypoints[EGvillian_ytAI.wpIndex]);
-            }
-            return;
-        }
-
-        // Vision Cone Check (if player is not hiding and not in Ghost mode)
-        if (diff.canCatch && !player.isHiding) {
-            const toPlayer = new THREE.Vector3().subVectors(playerGround, EGvillian_ytPos);
-            const flatDist = toPlayer.length();
-            const effectiveVisionDist = player.isCrouching ? diff.visionDist * 0.62 : diff.visionDist;
-
-            if (flatDist < effectiveVisionDist) {
-                toPlayer.normalize();
-                const EGvillian_ytForward = new THREE.Vector3(0, 0, 1).applyAxisAngle(new THREE.Vector3(0, 1, 0), EGvillian_ytGroup.rotation.y);
-                const dot = EGvillian_ytForward.dot(toPlayer);
-                if (dot > Math.cos(diff.visionAngle)) {
-                    // Check wall occlusion via raycaster
-                    const ray = new THREE.Raycaster(
-                        new THREE.Vector3(EGvillian_ytPos.x, 2.2, EGvillian_ytPos.z),
-                        toPlayer,
-                        0.5,
-                        flatDist
-                    );
-                    const wallMeshes = colliders.map(c => c.mesh).filter(Boolean);
-                    const hits = ray.intersectObjects(wallMeshes, false);
-                    if (hits.length === 0) {
-                        EGvillian_ytAI.state = 'CHASE';
-                        EGvillian_ytAI.targetPos.copy(playerGround);
-                        EGvillian_ytAI.stateTimer = 4.0;
-                    }
-                }
-            }
-        }
-
-        // State Behavior & Speed
-        let moveSpeed = diff.EGvillian_ytWalk;
-        if (EGvillian_ytAI.state === 'CHASE') {
-            moveSpeed = diff.EGvillian_ytChase;
-            if (!player.isHiding) {
-                EGvillian_ytAI.targetPos.copy(playerGround);
-            } else {
-                // Player hid! EGvillian_yt searches briefly then gives up
-                EGvillian_ytAI.state = 'INVESTIGATE';
-                EGvillian_ytAI.stateTimer = 3.0;
-            }
-            EGvillian_ytAI.stateTimer -= dt;
-            if (EGvillian_ytAI.stateTimer <= 0 && distToPlayer > 18) {
-                EGvillian_ytAI.state = 'PATROL';
-                EGvillian_ytAI.targetPos.copy(EGvillian_ytAI.waypoints[EGvillian_ytAI.wpIndex]);
-            }
-        } else if (EGvillian_ytAI.state === 'INVESTIGATE') {
-            moveSpeed = diff.EGvillian_ytWalk * 1.15;
-            EGvillian_ytAI.stateTimer -= dt;
-            if (EGvillian_ytAI.stateTimer <= 0) {
-                EGvillian_ytAI.state = 'PATROL';
-                EGvillian_ytAI.targetPos.copy(EGvillian_ytAI.waypoints[EGvillian_ytAI.wpIndex]);
-            }
-        } else {
-            // PATROL
-            EGvillian_ytAI.targetPos.copy(EGvillian_ytAI.waypoints[EGvillian_ytAI.wpIndex]);
-            if (EGvillian_ytPos.distanceTo(EGvillian_ytAI.targetPos) < 1.3) {
-                EGvillian_ytAI.wpIndex = (EGvillian_ytAI.wpIndex + 1) % EGvillian_ytAI.waypoints.length;
-                EGvillian_ytAI.targetPos.copy(EGvillian_ytAI.waypoints[EGvillian_ytAI.wpIndex]);
-            }
-        }
-
-        // Move EGvillian_yt toward targetPos
-        const dir = new THREE.Vector3().subVectors(EGvillian_ytAI.targetPos, EGvillian_ytPos);
-        dir.y = 0;
-        if (dir.length() > 0.25) {
-            dir.normalize();
-            const targetAngle = Math.atan2(dir.x, dir.z);
-            // Smooth turn
-            let angleDiff = targetAngle - EGvillian_ytGroup.rotation.y;
-            while (angleDiff > Math.PI) angleDiff -= Math.PI * 2;
-            while (angleDiff < -Math.PI) angleDiff += Math.PI * 2;
-            EGvillian_ytGroup.rotation.y += angleDiff * Math.min(1, dt * 7);
-
-            const step = dir.multiplyScalar(moveSpeed * dt);
-            const nextPos = EGvillian_ytPos.clone().add(step);
-            if (!checkCircleWallCollision(nextPos.x, nextPos.z, 0.45, 0.2)) {
-                EGvillian_ytPos.copy(nextPos);
-            } else {
-                // Slide along obstacle or skip waypoint
-                EGvillian_ytAI.wpIndex = (EGvillian_ytAI.wpIndex + 1) % EGvillian_ytAI.waypoints.length;
-            }
-
-            // Animate Limbs
-            EGvillian_ytAI.walkAnim += dt * moveSpeed * 3.2;
-            EGvillian_ytLeftLeg.rotation.x = Math.sin(EGvillian_ytAI.walkAnim) * 0.65;
-            EGvillian_ytRightLeg.rotation.x = -Math.sin(EGvillian_ytAI.walkAnim) * 0.65;
-            EGvillian_ytLeftArm.rotation.x = -Math.sin(EGvillian_ytAI.walkAnim) * 0.55;
-            EGvillian_ytRightArm.rotation.x = Math.sin(EGvillian_ytAI.walkAnim) * 0.55;
-
-            EGvillian_ytAI.stepSoundTimer -= dt * (moveSpeed / 3);
-            if (EGvillian_ytAI.stepSoundTimer <= 0) {
-                EGvillian_ytAI.stepSoundTimer = 0.48;
-                audio.footstep(false, false, distToPlayer);
-            }
-        }
-
-        // Check Capture Distance
-        if (diff.canCatch && !player.isHiding && distToPlayer < 1.35) {
-            handlePlayerCaptured();
-        }
-    }
-
-    // --- PLAYER STATE & FIRST-PERSON CONTROLLER ---
-    const player = {
-        pos: new THREE.Vector3(-22, 3.05, -22),
-        velY: 0,
-        yaw: Math.PI, // Facing South toward road
-        pitch: -0.05,
-        height: 1.65,
-        isCrouching: false,
-        isHiding: false,
-        currentHideSpot: null,
-        stamina: 100,
-        flashlightOn: true,
-        heldItem: null,
-        lives: 3,
-        bobTimer: 0
-    };
-
-    const input = { forward: false, backward: false, left: false, right: false, sprint: false };
-    let gameActive = false;
-    let currentHoveredInteractable = null;
-
-    function checkCircleWallCollision(x, z, radius, footY) {
-        const headY = footY + (player.isCrouching ? 0.95 : 1.65);
-        for (let b of colliders) {
-            // Ignore floor platforms beneath player's feet
-            if (b.maxY <= footY + 0.35) continue;
-            // Allow crouching under raised platforms (like playground slide!)
-            if (b.minY >= headY - 0.05) continue;
-
-            const closestX = Math.max(b.minX, Math.min(x, b.maxX));
-            const closestZ = Math.max(b.minZ, Math.min(z, b.maxZ));
-            const dx = x - closestX;
-            const dz = z - closestZ;
-            if (dx * dx + dz * dz < radius * radius) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    function getGroundHeightAt(x, z, currentFootY) {
-        let groundY = 0;
-        // Treehouse elevated deck check
-        if (x >= -26.2 && x <= -17.8 && z >= -26.2 && z <= -17.8 && currentFootY >= 1.0) {
-            groundY = Math.max(groundY, 1.4);
-        }
-        // Treehouse ramp slope
-        if (x >= -23.4 && x <= -20.6 && z >= -17.8 && z <= -13.7) {
-            const t = Math.max(0, Math.min(1, (-13.7 - z) / 4.1));
-            groundY = Math.max(groundY, t * 1.4);
-        }
-        // Ice Cream Van floor when doors unlocked
-        if (x >= 1.0 && x <= 4.2 && z >= 6.4 && z <= 13.8 && currentFootY >= 0.4) {
-            groundY = Math.max(groundY, 0.82);
-        }
-        return groundY;
-    }
-
-    function updatePlayer(dt) {
-        if (player.isHiding && player.currentHideSpot) {
-            camera.position.copy(player.currentHideSpot.userData.hidePos);
-            camera.rotation.order = 'YXZ';
-            camera.rotation.y = player.yaw;
-            camera.rotation.x = player.pitch;
-            return;
-        }
-
-        // Crouch Height Transition
-        const targetEyeHeight = player.isCrouching ? 0.95 : 1.65;
-        player.height += (targetEyeHeight - player.height) * Math.min(1, dt * 12);
-
-        // Sprint & Stamina
-        const isMoving = input.forward || input.backward || input.left || input.right;
-        const canSprint = input.sprint && isMoving && !player.isCrouching && player.stamina > 2;
-        if (canSprint) {
-            player.stamina = Math.max(0, player.stamina - 28 * dt);
-        } else {
-            player.stamina = Math.min(100, player.stamina + 18 * dt);
-        }
-
-        const speed = player.isCrouching ? 2.5 : canSprint ? 6.2 : 4.1;
-
-        // Movement Vector relative to Yaw
-        const forwardVec = new THREE.Vector3(-Math.sin(player.yaw), 0, -Math.cos(player.yaw));
-        const rightVec = new THREE.Vector3(Math.cos(player.yaw), 0, -Math.sin(player.yaw));
-        const moveVec = new THREE.Vector3();
-
-        if (input.forward) moveVec.add(forwardVec);
-        if (input.backward) moveVec.sub(forwardVec);
-        if (input.right) moveVec.add(rightVec);
-        if (input.left) moveVec.sub(rightVec);
-
-        const footY = player.pos.y - player.height;
-
-        if (moveVec.lengthSq() > 0) {
-            moveVec.normalize().multiplyScalar(speed * dt);
-
-            const nextX = player.pos.x + moveVec.x;
-            if (!checkCircleWallCollision(nextX, player.pos.z, 0.36, footY)) {
-                player.pos.x = nextX;
-            }
-            const nextZ = player.pos.z + moveVec.z;
-            if (!checkCircleWallCollision(player.pos.x, nextZ, 0.36, footY)) {
-                player.pos.z = nextZ;
-            }
-
-            // Head bob & Footstep audio
-            player.bobTimer += dt * speed * 2.3;
-            audio.stepTimer -= dt * (speed / 4);
-            if (audio.stepTimer <= 0) {
-                audio.stepTimer = 0.45;
-                audio.footstep(true, canSprint);
-                if (canSprint) {
-                    alertEGvillian_ytToNoise(player.pos, 15);
-                }
-            }
-        } else {
-            player.bobTimer = 0;
-        }
-
-        // Ground & Gravity
-        const groundY = getGroundHeightAt(player.pos.x, player.pos.z, footY);
-        const targetCamY = groundY + player.height;
-        player.pos.y += (targetCamY - player.pos.y) * Math.min(1, dt * 15);
-
-        // Apply Camera Transform
-        const bobOffset = isMoving ? Math.sin(player.bobTimer) * 0.045 : 0;
-        camera.position.set(player.pos.x, player.pos.y + bobOffset, player.pos.z);
-        camera.rotation.order = 'YXZ';
-        camera.rotation.y = player.yaw;
-        camera.rotation.x = player.pitch;
-
-        updateZoneIndicator();
-        updateHUD();
-    }
-
-    function updateZoneIndicator() {
-        const x = player.pos.x;
-        const z = player.pos.z;
-        let zone = 'Bryrewood Condominium';
-        if (x < -14 && z < -12) zone = 'Treehouse Lookout';
-        else if (x > 14 && z < -6) zone = 'Creepy Diner';
-        else if (x < -11 && z > 8) zone = 'Playground & Shed';
-        else if (x > -2 && x < 7 && z > 5 && z < 16) zone = "EGvillian_yt's Ice Cream Van";
-        document.getElementById('zone-label').textContent = zone;
-    }
-
-    function updateHUD() {
-        document.getElementById('stamina-fill').style.width = `${Math.round(player.stamina)}%`;
-        document.getElementById('stamina-pct').textContent = `${Math.round(player.stamina)}%`;
-        document.getElementById('stance-label').textContent = player.isHiding ? '🙈 Hiding' : (player.isCrouching ? '🧎 Crouching' : '🧍 Standing');
-        document.getElementById('flashlight-label').textContent = player.flashlightOn ? '🔦 Flashlight: ON' : '🔦 Flashlight: OFF';
-
-        const iconEl = document.getElementById('held-icon');
-        const nameEl = document.getElementById('held-name');
-        const hintEl = document.getElementById('held-hint');
-
-        if (player.heldItem) {
-            iconEl.textContent = player.heldItem.icon;
-            nameEl.textContent = player.heldItem.name;
-            hintEl.textContent = player.heldItem.hint;
-        } else {
-            iconEl.textContent = '✋';
-            nameEl.textContent = 'Empty Hands';
-            hintEl.textContent = '[E] Pick up  •  [G] Drop';
-        }
-    }
-
-    // --- INTERACTION & PUZZLE LOGIC ---
-    const raycaster = new THREE.Raycaster();
-
-    function updateInteractionRay() {
-        const reticle = document.getElementById('reticle');
-        const prompt = document.getElementById('interact-prompt');
-
-        if (player.isHiding) {
-            currentHoveredInteractable = { type: 'exit_hide' };
-            reticle.classList.add('interact');
-            prompt.textContent = 'Press [E] to Step Out';
-            prompt.classList.add('visible');
-            return;
-        }
-
-        raycaster.setFromCamera(new THREE.Vector2(0, 0), camera);
-        raycaster.far = 3.6;
-
-        const activeMeshes = interactables.filter(i => i.active).map(i => i.mesh);
-        const hits = raycaster.intersectObjects(activeMeshes, false);
-
-        if (hits.length > 0) {
-            const hitObj = hits[0].object;
-            const found = interactables.find(i => i.mesh === hitObj && i.active);
-            if (found) {
-                currentHoveredInteractable = found;
-                reticle.classList.add('interact');
-                prompt.textContent = `[E] ${found.label}`;
-                prompt.classList.add('visible');
-                return;
-            }
-        }
-
-        currentHoveredInteractable = null;
-        reticle.classList.remove('interact');
-        prompt.classList.remove('visible');
-    }
-
-    function triggerInteractOrUse() {
-        // 1. Exit Hiding Spot
-        if (player.isHiding && player.currentHideSpot) {
-            player.pos.copy(player.currentHideSpot.userData.exitPos);
-            player.isHiding = false;
-            player.currentHideSpot = null;
-            document.getElementById('hiding-vignette').style.opacity = '0';
-            audio.lockClick(true);
-            return;
-        }
-
-        // 2. Interact with Hovered Object
-        if (currentHoveredInteractable) {
-            const target = currentHoveredInteractable;
-
-            if (target.type === 'hiding') {
-                player.isHiding = true;
-                player.currentHideSpot = target.mesh;
-                document.getElementById('hiding-vignette').style.opacity = '1';
-                audio.lockClick(true);
-                showToast('You slipped inside and closed the door quietly.');
-                return;
-            }
-
-            if (target.type === 'pickup') {
-                const item = pickupItems.find(p => p.mesh === target.mesh);
-                if (item) {
-                    if (player.heldItem) dropHeldItem();
-                    player.heldItem = item;
-                    item.collected = true;
-                    item.mesh.visible = false;
-                    target.active = false;
-                    audio.pickup();
-                    if (item.id === 'slingshot') puzzleState.slingshotFound = true;
-                    if (item.id === 'van_key') puzzleState.vanKeyFound = true;
-                    if (item.id === 'padlock_key') puzzleState.padlockKeyFound = true;
-                    if (item.id === 'blowtorch') puzzleState.blowtorchFound = true;
-                    if (item.id === 'bolt_cutters') puzzleState.boltCuttersFound = true;
-                    showToast(`Picked up ${item.name}!`);
-                    return;
-                }
-            }
-
-            if (target.type === 'van_door') {
-                if (player.heldItem && player.heldItem.id === 'van_key') {
-                    puzzleState.vanDoorsUnlocked = true;
-                    audio.lockClick(true);
-                    // Swing both van doors open & disable colliders
-                    vanLeftDoor.position.set(0.95, 1.85, 14.4);
-                    vanLeftDoor.rotation.y = Math.PI / 2;
-                    vanRightDoor.position.set(4.25, 1.85, 14.4);
-                    vanRightDoor.rotation.y = -Math.PI / 2;
-                    removeCollider(vanLeftDoor);
-                    removeCollider(vanRightDoor);
-                    interactables.forEach(i => { if (i.type === 'van_door') i.active = false; });
-                    alertEGvillian_ytToNoise(player.pos, 18);
-                    showToast('Unlocked EGvillian_yt’s Freezer Van! Charlie is inside the ice cage!');
-                } else {
-                    audio.lockClick(false);
-                    showToast('Locked! You need the Ice Cream Van Key (check the Diner).');
-                }
-                return;
-            }
-
-            if (target.type === 'shed_door') {
-                if (player.heldItem && player.heldItem.id === 'padlock_key') {
-                    puzzleState.shedUnlocked = true;
-                    audio.lockClick(true);
-                    shedDoorMesh.visible = false;
-                    removeCollider(shedDoorMesh);
-                    target.active = false;
-                    showToast('Unlocked the Tool Shed! Grab the Bolt Cutters inside.');
-                } else {
-                    audio.lockClick(false);
-                    showToast('Padlocked shut! Find the Rusty Padlock Key near the Playground.');
-                }
-                return;
-            }
-
-            if (target.type === 'cage_ice') {
-                if (player.heldItem && player.heldItem.id === 'blowtorch') {
-                    puzzleState.iceMelted = true;
-                    audio.blowtorch();
-                    iceBlockMesh.visible = false;
-                    removeCollider(iceBlockMesh);
-                    target.active = false;
-                    alertEGvillian_ytToNoise(player.pos, 22);
-                    showToast('Whoosh! You melted the ice block! Now cut the steel chain.');
-                } else {
-                    audio.lockClick(false);
-                    showToast('Frozen solid! Use the Thermal Blowtorch to melt this ice.');
-                }
-                return;
-            }
-
-            if (target.type === 'cage_chain') {
-                if (!puzzleState.iceMelted) {
-                    audio.lockClick(false);
-                    showToast('Thick ice is covering the chain—melt the ice first!');
-                    return;
-                }
-                if (player.heldItem && player.heldItem.id === 'bolt_cutters') {
-                    puzzleState.chainCut = true;
-                    puzzleState.charlieRescued = true;
-                    audio.lockClick(true);
-                    chainMesh.visible = false;
-                    removeCollider(chainMesh);
-                    target.active = false;
-                    triggerVictory();
-                } else {
-                    audio.lockClick(false);
-                    showToast('Heavy steel chain! Use Bolt Cutters from the Playground Shed.');
-                }
-                return;
-            }
-        }
-
-        // 3. Use Active Handheld Tool (Slingshot!)
-        if (player.heldItem && player.heldItem.id === 'slingshot') {
-            fireSlingshot();
-        }
-    }
-
-    function fireSlingshot() {
-        audio.slingshot();
-        alertEGvillian_ytToNoise(player.pos, 26);
-
-        // Check if aiming near EGvillian_yt
-        const toEGvillian_yt = new THREE.Vector3(EGvillian_ytGroup.position.x, 2.0, EGvillian_ytGroup.position.z).sub(camera.position);
-        const dist = toEGvillian_yt.length();
-        toEGvillian_yt.normalize();
-        const lookDir = new THREE.Vector3();
-        camera.getWorldDirection(lookDir);
-
-        if (dist < 24 && lookDir.dot(toEGvillian_yt) > 0.92 && EGvillian_ytAI.state !== 'STUNNED') {
-            EGvillian_ytAI.state = 'STUNNED';
-            EGvillian_ytAI.stateTimer = 6.0;
-            showToast('🎯 Direct hit! EGvillian_yt is stunned for 6 seconds—RUN!');
-        } else {
-            showToast('Thwack! You fired a pebble from the Slingshot.');
-        }
-    }
-
-    function dropHeldItem() {
-        if (!player.heldItem) return;
-        const item = player.heldItem;
-        const forward = new THREE.Vector3(-Math.sin(player.yaw), 0, -Math.cos(player.yaw));
-        const dropPos = player.pos.clone().add(forward.multiplyScalar(1.1));
-        dropPos.y = getGroundHeightAt(dropPos.x, dropPos.z, player.pos.y - player.height) + 0.35;
-
-        item.mesh.position.copy(dropPos);
-        item.mesh.visible = true;
-        item.collected = false;
-
-        const inter = interactables.find(i => i.mesh === item.mesh);
-        if (inter) inter.active = true;
-
-        player.heldItem = null;
-        audio.drop();
-        alertEGvillian_ytToNoise(dropPos, 14);
-        showToast(`Dropped ${item.name}.`);
-    }
-
-    function removeCollider(mesh) {
-        const idx = colliders.findIndex(c => c.mesh === mesh);
-        if (idx !== -1) colliders.splice(idx, 1);
-    }
-
-    // --- CAPTURE, VICTORY & UI FLOW ---
-    let toastTimeout = null;
-    function showToast(msg) {
-        const el = document.getElementById('toast-msg');
-        el.textContent = msg;
-        el.classList.add('visible');
-        clearTimeout(toastTimeout);
-        toastTimeout = setTimeout(() => el.classList.remove('visible'), 3600);
-    }
-
-    function handlePlayerCaptured() {
-        audio.jumpscare();
-        gameActive = false;
-        document.exitPointerLock();
-
-        player.lives--;
-        updateLivesDisplay();
-
-        if (player.lives <= 0) {
-            document.getElementById('end-title').textContent = 'YOU WERE FROZEN!';
-            document.getElementById('end-title').style.color = '#38bdf8';
-            document.getElementById('end-sub').textContent = 'GAME OVER';
-            document.getElementById('end-desc').textContent = 'EGvillian_yt locked you in the deep freezer alongside Charlie. Nobody escaped the neighborhood tonight...';
-            document.getElementById('end-screen').classList.remove('hidden');
-            document.getElementById('hud').style.display = 'none';
-        } else {
-            document.getElementById('capture-msg').textContent =
-                `EGvillian_yt caught you! You have ${player.lives} ${player.lives === 1 ? 'chance' : 'chances'} left. You thawed out back in the Treehouse Lookout—all unlocked doors and clues remain saved!`;
-            document.getElementById('capture-screen').classList.remove('hidden');
-            document.getElementById('hud').style.display = 'none';
-        }
-    }
-
-    function triggerVictory() {
-        audio.victory();
-        gameActive = false;
-        document.exitPointerLock();
-        document.getElementById('hud').style.display = 'none';
-        document.getElementById('end-title').textContent = 'CHARLIE IS FREE!';
-        document.getElementById('end-title').style.color = '#ff7eb6';
-        document.getElementById('end-sub').textContent = `COMPLETED ON ${DIFFICULTIES[selectedDifficulty].name.toUpperCase()} MODE`;
-        document.getElementById('end-desc').textContent =
-            'You melted the ice cage, snapped the steel chain, and pulled Charlie out of EGvillian_yt’s freezer van just in time! Together you sprint into the night toward safety.';
-        document.getElementById('end-screen').classList.remove('hidden');
-    }
-
-    function updateLivesDisplay() {
-        const hearts = '❤️'.repeat(Math.max(0, player.lives)) + '🖤'.repeat(Math.max(0, 3 - player.lives));
-        document.getElementById('lives-display').textContent = hearts;
-    }
-
-    function renderClueNotebook() {
-        const clues = [
-            { done: puzzleState.slingshotFound, text: 'Optional Defense: Grab the Wooden Slingshot in the Treehouse to stun EGvillian_yt.' },
-            { done: puzzleState.vanKeyFound, text: 'Step 1: Find the Ice Cream Van Key on the Creepy Diner counter.' },
-            { done: puzzleState.vanDoorsUnlocked, text: 'Step 2: Unlock the rear double doors of EGvillian_yt’s pink Ice Cream Van.' },
-            { done: puzzleState.blowtorchFound, text: 'Step 3: Grab the Thermal Blowtorch in the Diner back corner & melt the Ice Cage.' },
-            { done: puzzleState.padlockKeyFound, text: 'Step 4: Find the Rusty Padlock Key atop the Playground Slide platform.' },
-            { done: puzzleState.boltCuttersFound, text: 'Step 5: Unlock the Playground Tool Shed to get the Heavy Bolt Cutters.' },
-            { done: puzzleState.charlieRescued, text: 'Final Step: Cut the steel chain inside the van to rescue Charlie!' }
-        ];
-
-        const list = document.getElementById('clue-list');
-        list.innerHTML = '';
-        clues.forEach(c => {
-            const row = document.createElement('div');
-            row.className = 'clue-row' + (c.done ? ' done' : '');
-            row.textContent = (c.done ? '✅ ' : '⬜ ') + c.text;
-            list.appendChild(row);
-        });
-    }
-
-    // --- CONTROLS & POINTER LOCK ---
-    function lockPointer() {
-        if (canvas.requestPointerLock) {
-            canvas.requestPointerLock();
-        }
-    }
-
-    document.addEventListener('pointerlockchange', () => {
-        const locked = document.pointerLockElement === canvas;
-        if (locked) {
-            gameActive = true;
-            document.getElementById('hud').style.display = 'block';
-            document.getElementById('title-screen').classList.add('hidden');
-            document.getElementById('pause-screen').classList.add('hidden');
-            document.getElementById('clue-screen').classList.add('hidden');
-        } else if (gameActive && !puzzleState.charlieRescued && player.lives > 0) {
-            gameActive = false;
-            document.getElementById('pause-screen').classList.remove('hidden');
-        }
-    });
-
-    document.addEventListener('mousemove', (e) => {
-        if (!gameActive || document.pointerLockElement !== canvas) return;
-        const sensitivity = 0.0022;
-        player.yaw -= e.movementX * sensitivity;
-        player.pitch -= e.movementY * sensitivity;
-        player.pitch = Math.max(-Math.PI / 2.2, Math.min(Math.PI / 2.2, player.pitch));
-    });
-
-    window.addEventListener('keydown', (e) => {
-        if (e.code === 'KeyW' || e.code === 'ArrowUp') input.forward = true;
-        if (e.code === 'KeyS' || e.code === 'ArrowDown') input.backward = true;
-        if (e.code === 'KeyA' || e.code === 'ArrowLeft') input.left = true;
-        if (e.code === 'KeyD' || e.code === 'ArrowRight') input.right = true;
-        if (e.code === 'ShiftLeft' || e.code === 'ShiftRight') input.sprint = true;
-
-        if (!gameActive) return;
-
-        if (e.code === 'KeyC' || e.code === 'ControlLeft') {
-            player.isCrouching = !player.isCrouching;
-        }
-        if (e.code === 'KeyF') {
-            player.flashlightOn = !player.flashlightOn;
-            flashlight.intensity = player.flashlightOn ? 2.4 : 0;
-            audio.lockClick(true);
-        }
-        if (e.code === 'KeyE') {
-            triggerInteractOrUse();
-        }
-        if (e.code === 'KeyG' || e.code === 'KeyQ') {
-            dropHeldItem();
-        }
-        if (e.code === 'KeyH' || e.code === 'Tab') {
-            e.preventDefault();
-            gameActive = false;
-            document.exitPointerLock();
-            renderClueNotebook();
-            document.getElementById('pause-screen').classList.add('hidden');
-            document.getElementById('clue-screen').classList.remove('hidden');
-        }
-    });
-
-    window.addEventListener('keyup', (e) => {
-        if (e.code === 'KeyW' || e.code === 'ArrowUp') input.forward = false;
-        if (e.code === 'KeyS' || e.code === 'ArrowDown') input.backward = false;
-        if (e.code === 'KeyA' || e.code === 'ArrowLeft') input.left = false;
-        if (e.code === 'KeyD' || e.code === 'ArrowRight') input.right = false;
-        if (e.code === 'ShiftLeft' || e.code === 'ShiftRight') input.sprint = false;
-    });
-
-    canvas.addEventListener('mousedown', (e) => {
-        if (e.button === 0 && gameActive) {
-            triggerInteractOrUse();
-        }
-    });
-
-    // UI Buttons
-    document.querySelectorAll('.diff-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-            document.querySelectorAll('.diff-btn').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            selectedDifficulty = btn.dataset.diff;
-        });
-    });
-
-    document.getElementById('btn-start-game').addEventListener('click', () => {
-        audio.init();
-        lockPointer();
-        showToast('Objective: Rescue Charlie from EGvillian_yt’s pink Ice Cream Van!');
-    });
-
-    document.getElementById('btn-resume').addEventListener('click', () => {
-        lockPointer();
-    });
-
-    document.getElementById('btn-open-clues-pause').addEventListener('click', () => {
-        renderClueNotebook();
-        document.getElementById('pause-screen').classList.add('hidden');
-        document.getElementById('clue-screen').classList.remove('hidden');
-    });
-
-    document.getElementById('btn-close-clues').addEventListener('click', () => {
-        lockPointer();
-    });
-
-    document.getElementById('btn-continue-capture').addEventListener('click', () => {
-        // Respawn player in Treehouse Lookout & reset EGvillian_yt far away
-        player.pos.set(-22, 3.05, -22);
-        player.yaw = Math.PI;
-        player.isHiding = false;
-        player.isCrouching = false;
-        EGvillian_ytGroup.position.set(16, 0, -16);
-        EGvillian_ytAI.state = 'PATROL';
-        document.getElementById('capture-screen').classList.add('hidden');
-        lockPointer();
-    });
-
-    document.getElementById('btn-restart-title').addEventListener('click', () => location.reload());
-    document.getElementById('btn-play-again').addEventListener('click', () => location.reload());
-
-    // --- INITIALIZE WORLD & MAIN ANIMATION LOOP ---
-    buildNeighborhood();
-    buildEGvillian_ytCharacter();
-
-    let lastTime = performance.now();
-    function animate(now) {
-        const dt = Math.min(0.05, (now - lastTime) / 1000);
-        lastTime = now;
-
-        // Flickering streetlamps
-        for (let lamp of flickeringLamps) {
-            const flicker = Math.sin(now * 0.008 + lamp.phase) * 0.12 + (Math.random() > 0.985 ? -0.55 : 0);
-            lamp.light.intensity = Math.max(0.3, lamp.baseIntensity + flicker);
-        }
-
-        // Bobbing uncollected pickup items
-        for (let item of pickupItems) {
-            if (!item.collected) {
-                item.mesh.position.y = item.basePos.y + Math.sin(now * 0.004) * 0.08;
-                item.mesh.rotation.y += dt * 1.4;
-            }
-        }
-
-        if (gameActive) {
-            updatePlayer(dt);
-            updateEGvillian_ytAI(dt);
-            updateInteractionRay();
-        } else {
-            // Subtle atmospheric camera pan on Title Screen
-            if (!document.getElementById('title-screen').classList.contains('hidden')) {
-                const t = now * 0.00025;
-                camera.position.set(Math.sin(t) * 14, 6.5, Math.cos(t) * 18);
-                camera.lookAt(2.6, 2.0, 8);
-            }
-        }
-
-        renderer.render(scene, camera);
-        requestAnimationFrame(animate);
-    }
-
-    window.onload = function() {
-        requestAnimationFrame(animate);
-    };
-})();
-</script>
-</body>
-</html>
+        vanRightDoor = createBox
